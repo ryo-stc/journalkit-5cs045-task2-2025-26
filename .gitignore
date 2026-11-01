@@ -1,0 +1,6 @@
+# Real database credentials
+config/config.php
+# Composer packages (restore with: composer install)
+vendor/
+# Twig cache
+cache/
