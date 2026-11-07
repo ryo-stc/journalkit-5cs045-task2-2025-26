@@ -38,8 +38,19 @@ function db_all($sql, $params = []) {
     return $rows;
 }
 
-function db_one($sql, $params) {
+/**
+ * Execute a SQL query and return a single row as an associative array.
+ *
+ * @param string $sql The SQL query to execute.
+ * @param array $params The parameters to bind to the query.
+ * @return array|null The result row as an associative array, or null if no row is found.
+ */
+function db_one($sql, $params = []) {
+    $connection = db_connect();
+    $result = mysqli_execute_query($connection, $sql, $params);
+    $row = mysqli_fetch_assoc($result);
+    return $row;
 }
 
-function db_run($sql, $params) {
+function db_run($sql, $params = []) {
 }

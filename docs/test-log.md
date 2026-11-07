@@ -12,5 +12,9 @@
 | DB-08 | 1 Database access | db_all("SELECT * FROM account_type") | Returns 5 rows | PASS | 2026-11-07 |
 | DB-09 | 1 Database access | db_all with ? placeholder and value 'Revenue' | Returns exactly 1 row | PASS | 2026-11-07 |
 | DB-10 | 1 Database access | db_all with a name that does not exist | Returns an empty list. No error | PASS | 2026-11-07 |
+| DB-11 | 1 Database access | db_one("SELECT COUNT(*) AS n FROM account_type") | Column n equals 5 | PASS | 2026-11-07 |
+| DB-12 | 1 Database access | db_one with ? placeholder and value 'Revenue' | Returns one row whose name is Revenue | PASS | 2026-11-07 |
+| DB-13 | 1 Database access | db_one with a name that does not exist | Returns null for no match | PASS | 2026-11-07 |
+| DB-14 | 1 Database access | db_one with the injection string `' OR '1'='1` as the name parameter | Returns null (the string is treated as plain text, not as SQL) | PASS | 2026-11-07 |
 
 Note: DB-01 to DB-05 were run manually in phpMyAdmin and written up afterwards.
