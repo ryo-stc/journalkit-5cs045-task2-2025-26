@@ -7,5 +7,7 @@
 | DB-03 | 0 Database | Delete a transaction_type, and then check its lines | Line is removed by ON DELETE CASCADE | PASS | 2026-11-05 |
 | DB-04 | 0 Database | Insert a line with side = 'sideways' | Rejected (#1265 Data truncated) | PASS | 2026-11-05 |
 | DB-05 | 0 Database | Insert an account with a name that already exists | Rejected by UNIQUE key (#1062) | PASS | 2026-11-05 |
+| DB-06 | 1 Database access | db_connect() called twice returns the same connection | Same object reused (=== true), connects to localhost | PASS | 2026-11-07 |
+| DB-07 | 1 Database access | Wrong password in config.php | Short message, HTTP 500, no host, user or password on screen, error message in the log. Checked in browser and in php_error.log | PASS | 2026-11-07 |
 
 Note: DB-01 to DB-05 were run manually in phpMyAdmin and written up afterwards.
