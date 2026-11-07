@@ -9,5 +9,8 @@
 | DB-05 | 0 Database | Insert an account with a name that already exists | Rejected by UNIQUE key (#1062) | PASS | 2026-11-05 |
 | DB-06 | 1 Database access | db_connect() called twice returns the same connection | Same object reused (=== true), connects to localhost | PASS | 2026-11-07 |
 | DB-07 | 1 Database access | Wrong password in config.php | Short message, HTTP 500, no host, user or password on screen, error message in the log. Checked in browser and in php_error.log | PASS | 2026-11-07 |
+| DB-08 | 1 Database access | db_all("SELECT * FROM account_type") | Returns 5 rows | PASS | 2026-11-07 |
+| DB-09 | 1 Database access | db_all with ? placeholder and value 'Revenue' | Returns exactly 1 row | PASS | 2026-11-07 |
+| DB-10 | 1 Database access | db_all with a name that does not exist | Returns an empty list. No error | PASS | 2026-11-07 |
 
 Note: DB-01 to DB-05 were run manually in phpMyAdmin and written up afterwards.

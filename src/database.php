@@ -24,7 +24,18 @@ function db_connect() {
     return $connection;
 }
 
+/**
+ * Execute a SQL query and return all results as an associative array.
+ *
+ * @param string $sql The SQL query to execute.
+ * @param array $params The parameters to bind to the query.
+ * @return array The result set as an associative array of rows.
+ */
 function db_all($sql, $params = []) {
+    $connection = db_connect();
+    $result = mysqli_execute_query($connection, $sql, $params);
+    $rows = mysqli_fetch_all($result, MYSQLI_ASSOC);
+    return $rows;
 }
 
 function db_one($sql, $params) {
