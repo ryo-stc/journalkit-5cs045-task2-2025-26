@@ -16,5 +16,11 @@
 | DB-12 | 1 Database access | db_one with ? placeholder and value 'Revenue' | Returns one row whose name is Revenue | PASS | 2026-11-07 |
 | DB-13 | 1 Database access | db_one with a name that does not exist | Returns null for no match | PASS | 2026-11-07 |
 | DB-14 | 1 Database access | db_one with the injection string `' OR '1'='1` as the name parameter | Returns null (the string is treated as plain text, not as SQL) | PASS | 2026-11-07 |
+| DB-15 | 1 Database access | db_run("DELETE FROM account WHERE name = ?", ['ZZ Test Account']) | 0 affected rows for no match | PASS | 2026-11-07 |
+| DB-16 | 1 Database access | db_run("INSERT INTO account (name, account_type_id, normal_balance, description) VALUES (?, ?, ?, ?)", ['ZZ Test Account', 1, 'debit', 'temporary test']) | 1 affected row for insert | PASS | 2026-11-07 |
+| DB-17 | 1 Database access | db_run("UPDATE account SET description = ? WHERE name = ?", ['changed', 'ZZ Test Account']) | 1 affected row for update | PASS | 2026-11-07 |
+| DB-18 | 1 Database access | db_run("UPDATE account SET description = ? WHERE name = ?", ['changed', 'No such account']) | 0 affected rows for no match | PASS | 2026-11-07 |
+| DB-19 | 1 Database access | db_run("DELETE FROM account WHERE name = ?", ['ZZ Test Account']) | 1 affected row for delete | PASS | 2026-11-07 |
+| DB-20 | 1 Database access | db_all("SELECT * FROM account") | Returns 24 rows | PASS | 2026-11-07 |
 
 Note: DB-01 to DB-05 were run manually in phpMyAdmin and written up afterwards.

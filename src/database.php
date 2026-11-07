@@ -52,5 +52,16 @@ function db_one($sql, $params = []) {
     return $row;
 }
 
+/**
+ * Execute a SQL query that modifies the database (INSERT, UPDATE, DELETE) and return the number of affected rows.
+ *
+ * @param string $sql The SQL query to execute.
+ * @param array $params The parameters to bind to the query.
+ * @return int The number of affected rows.
+ */
 function db_run($sql, $params = []) {
+    $connection = db_connect();
+    mysqli_execute_query($connection, $sql, $params);
+    $result = mysqli_affected_rows($connection);
+    return $result;
 }
