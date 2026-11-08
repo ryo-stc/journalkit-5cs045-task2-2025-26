@@ -6,4 +6,5 @@ return [
     'db_name' => 'journalkit',
     'db_user' => 'your_db_user',
     'db_pass' => 'your_db_password',
+    'base_path' => '',
 ];
