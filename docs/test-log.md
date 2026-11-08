@@ -22,5 +22,9 @@
 | DB-18 | 1 Database access | db_run("UPDATE account SET description = ? WHERE name = ?", ['changed', 'No such account']) | 0 affected rows for no match | PASS | 2026-11-07 |
 | DB-19 | 1 Database access | db_run("DELETE FROM account WHERE name = ?", ['ZZ Test Account']) | 1 affected row for delete | PASS | 2026-11-07 |
 | DB-20 | 1 Database access | db_all("SELECT * FROM account") | Returns 24 rows | PASS | 2026-11-07 |
+| TW-01 | 2 Twig | Open http://localhost/ | Page shows the base layout and the home message | PASS | 2026-11-08 |
+| TW-02 | 2 Twig | Pass `<script>alert(1)</script>` as the message variable | Shown as visible text. No alert box (output is escaped) | PASS | 2026-11-08 |
+| TW-03 | 2 Twig | Use an unknown variable `{{ mesage }}` in a template | Error is raised. strict_variables is on | PASS | 2026-11-08 |
+| TW-04 | 2 Twig | Reload with the network switched off | Page looks the same. No CDN files | PASS | 2026-11-08 |
 
 Note: DB-01 to DB-05 were run manually in phpMyAdmin and written up afterwards.
