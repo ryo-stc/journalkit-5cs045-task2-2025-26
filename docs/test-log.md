@@ -26,5 +26,8 @@
 | TW-02 | 2 Twig | Pass `<script>alert(1)</script>` as the message variable | Shown as visible text. No alert box (output is escaped) | PASS | 2026-11-08 |
 | TW-03 | 2 Twig | Use an unknown variable `{{ mesage }}` in a template | Error is raised. strict_variables is on | PASS | 2026-11-08 |
 | TW-04 | 2 Twig | Reload with the network switched off | Page looks the same. No CDN files | PASS | 2026-11-08 |
+| TW-05 | 2 Twig | Throw an exception on purpose in index.php | Generic error page, status 500, and message are not shown. Error message was found in php_error.log | PASS | 2026-11-09 |
+| TW-06 | 2 Twig | Open the home page and click the nav links | Four links are shown. Only home works. Other pages are not built yet | PASS | 2026-11-09 |
+| TW-07 | 2 Twig | Load bootstrap.min.css and style.css, and then reload offline | Both return 200. Page looks the same offline | PASS | 2026-11-09 |
 
 Note: DB-01 to DB-05 were run manually in phpMyAdmin and written up afterwards.
