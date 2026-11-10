@@ -3,13 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ base_path }}/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ base_path }}/css/style.css">
     <title>{% block title %}JournalKit{% endblock %}</title>
 </head>
 <body>
     <header>
         <h1>{% block header %}JournalKit{% endblock %}</h1>
+        {% include 'partials/nav.html.twig' %}
     </header>
-
+    
+    {% block flash %}{% endblock %}
     <main>
         {% block content %}{% endblock %}
     </main>
