@@ -29,5 +29,6 @@
 | TW-05 | 2 Twig | Throw an exception on purpose in index.php | Generic error page, status 500, and message are not shown. Error message was found in php_error.log | PASS | 2026-11-09 |
 | TW-06 | 2 Twig | Open the home page and click the nav links | Four links are shown. Only home works. Other pages are not built yet | PASS | 2026-11-09 |
 | TW-07 | 2 Twig | Load bootstrap.min.css and style.css, and then reload offline | Both return 200. Page looks the same offline | PASS | 2026-11-09 |
+| RD-01 | 3 Read pages | Sample data: one reviewed entry with 3 lines and one draft entry | SELECT with joins shows 3 lines for the reviewed entry and 1 row for the draft | PASS | 2026-11-10 |
 
 Note: DB-01 to DB-05 were run manually in phpMyAdmin and written up afterwards.
