@@ -19,3 +19,23 @@ function render($template, $data = []) {
     global $twig;
     echo $twig->render($template, $data);
 }
+
+set_exception_handler(function (\Throwable $exception) use ($twig) {
+    error_log(sprintf(
+        "Uncaught Exception: %s | File: %s | Line: %d",
+        $exception->getMessage(),
+        $exception->getFile(),
+        $exception->getLine()
+    ));
+
+    http_response_code(500);
+
+    try {
+        echo $twig->render('error.html.twig');
+    } catch (\Throwable $twigException) {
+        error_log("Twig error during 500 rendering: " . $twigException->getMessage());
+        echo "<h1>Something went wrong.</h1><p>Please try again later.</p>";
+    }
+
+    exit(1);
+});
