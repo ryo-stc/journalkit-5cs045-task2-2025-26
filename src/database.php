@@ -65,3 +65,17 @@ function db_run($sql, $params = []) {
     $result = mysqli_affected_rows($connection);
     return $result;
 }
+
+/**
+ * Get the transaction types that visitors may see with status reviewed, sorted by title.
+ * 
+ * @return array
+ */
+function get_reviewed_types() {
+    $sql = "SELECT tt.slug, tt.title, tt.summary, tt.vat_applicable, c.name AS category_name
+            FROM transaction_type tt
+            JOIN category c ON c.category_id = tt.category_id
+            WHERE tt.status = 'reviewed'
+            ORDER BY tt.title";
+    return db_all($sql);
+}
