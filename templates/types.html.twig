@@ -1,0 +1,31 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Transaction types{% endblock %}
+
+{%  block content %}
+    <h2>Transaction types</h2>
+    {%  if types %}
+        <table class="table">
+            <thead>
+                <tr> 
+                    <th>Title</th> 
+                    <th>Category</th> 
+                    <th>VAT (GST)</th> 
+                    <th>Summary</th> 
+                </tr>
+            </thead>
+            <tbody>
+                {% for type in types %}
+                    <tr>
+                        <td><a href="{{ base_path }}/type.php?slug={{ type.slug | url_encode }}">{{ type.title }}</a></td>
+                        <td>{{ type.category_name }}</td>
+                        <td>{{ type.vat_applicable ? 'Yes' : 'No' }}</td>
+                        <td>{{ type.summary }}</td>
+                    </tr>
+                {%  endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No transaction types yet.</p>
+    {% endif %}
+{% endblock %}
