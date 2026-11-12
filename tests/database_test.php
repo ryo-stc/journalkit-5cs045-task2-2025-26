@@ -50,7 +50,7 @@ echo ($result === 1) ? "PASS db_run returns 1 affected row for delete\n" : "FAIL
 $result = db_all("SELECT * FROM account");
 echo (count($result) === 24) ? "PASS db_run leaves 24 accounts\n" : "FAIL\n";
 
-// RD-02 to RD-05: get_reviewed_types
+// RP-02 to RP-05: get_reviewed_types
 $rows = get_reviewed_types();
 echo (count($rows) === 1) ? "PASS get_reviewed_types returns 1 row\n" : "FAIL\n";
 echo ($rows[0]['title'] === 'Credit sale with VAT (GST)') ? "PASS first row has the right title\n" : "FAIL\n";

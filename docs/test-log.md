@@ -29,12 +29,17 @@
 | TW-05 | 2 Twig | Throw an exception on purpose in index.php | Generic error page, status 500, and message are not shown. Error message was found in php_error.log | PASS | 2026-11-09 |
 | TW-06 | 2 Twig | Open the home page and click the nav links | Four links are shown. Only home works. Other pages are not built yet | PASS | 2026-11-09 |
 | TW-07 | 2 Twig | Load bootstrap.min.css and style.css, and then reload offline | Both return 200. Page looks the same offline | PASS | 2026-11-09 |
-| RD-01 | 3 Read pages | Sample data: one reviewed entry with 3 lines and one draft entry | SELECT with joins shows 3 lines for the reviewed entry and 1 row for the draft | PASS | 2026-11-10 |
-| RD-02 | 3 Read pages | get_reviewed_types(): count the rows | Exactly 1 row (the draft entry is excluded) | PASS | 2026-11-11 |
-| RD-03 | 3 Read pages | get_reviewed_types(): title of the first row | `Credit sale with VAT (GST)` | PASS | 2026-11-11 |
-| RD-04 | 3 Read pages | get_reviewed_types():  category name of the first row | `Sales and receivables` (from the joined category table) | PASS | 2026-11-11 |
-| RD-05 | 3 Read pages | get_reviewed_types(): slug of the first row | `credit-sale-with-vat` | PASS | 2026-11-11 |
+| RP-01 | 3 Read pages | Sample data: one reviewed entry with 3 lines and one draft entry | SELECT with joins shows 3 lines for the reviewed entry and 1 row for the draft | PASS | 2026-11-10 |
+| RP-02 | 3 Read pages | get_reviewed_types(): count the rows | Exactly 1 row (the draft entry is excluded) | PASS | 2026-11-11 |
+| RP-03 | 3 Read pages | get_reviewed_types(): title of the first row | `Credit sale with VAT (GST)` | PASS | 2026-11-11 |
+| RP-04 | 3 Read pages | get_reviewed_types():  category name of the first row | `Sales and receivables` (from the joined category table) | PASS | 2026-11-11 |
+| RP-05 | 3 Read pages | get_reviewed_types(): slug of the first row | `credit-sale-with-vat` | PASS | 2026-11-11 |
+| RP-06 | 3 Read pages | Open the list page | Table with 1 row (reviewed entry): title, category, VAT (GST), summary. Draft is not shown | PASS | 2026-11-12 |
+| RP-07 | 3 Read pages | Check the title link address | Points to type.php?slug=credit-sale-with-vat | PASS | 2026-11-12 |
+| RP-08 | 3 Read pages | Set the only reviewed entry to draft, and reload | Message "No transaction types yet.". No table is displayed | PASS | 2026-11-12 |
+| RP-09 | 3 Read pages | Set the title to <b>bold</b>, a harmless test of HTML in stored data, and reload | Shown as visible text (output from the database is escaped) | PASS | 2026-11-12 |
 
 Note:
-- Tests run by `tests/database_test.php`: DB-06, DB-08 to DB-20, RD-02 to RD-05.
-- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RD-01) were run manually, in phpMyAdmin or in the browser.
+- Prefixes: DB = database, TW = Twig layout, RP = read pages.
+- Tests run by `tests/database_test.php`: DB-06, DB-08 to DB-20, RP-02 to RP-05.
+- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01) were run manually, in phpMyAdmin or in the browser.
