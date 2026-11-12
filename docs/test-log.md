@@ -38,8 +38,14 @@
 | RP-07 | 3 Read pages | Check the title link address | Points to type.php?slug=credit-sale-with-vat | PASS | 2026-11-12 |
 | RP-08 | 3 Read pages | Set the only reviewed entry to draft, and reload | Message "No transaction types yet.". No table is displayed | PASS | 2026-11-12 |
 | RP-09 | 3 Read pages | Set the title to <b>bold</b>, a harmless test of HTML in stored data, and reload | Shown as visible text (output from the database is escaped) | PASS | 2026-11-12 |
+| RP-10 | 3 Read pages | get_reviewed_type('credit-sale-with-vat'): title | `Credit sale with VAT (GST)` | PASS | 2026-11-12 |
+| RP-11 | 3 Read pages | get_reviewed_type('credit-sale-with-vat'): category name | `Sales and receivables` (from the joined category table) | PASS | 2026-11-12 |
+| RP-12 | 3 Read pages | get_reviewed_type('no-such-slug') | Returns null | PASS | 2026-11-12 |
+| RP-13 | 3 Read pages | get_reviewed_type('draft-example'), an entry that exists but is a draft | Returns null (visitors cannot see drafts) | PASS | 2026-11-12 |
+| RP-14 | 3 Read pages | get_reviewed_type with the injection string `' OR '1'='1` as the slug | Returns null (the string is treated as plain text, not as SQL) | PASS | 2026-11-12 |
+| RP-15 | 3 Read pages | get_type_lines() for the credit sale entry | 3 lines in order: Trade Receivables (debit), Revenue (credit), VAT (GST) Output (credit) | PASS | 2026-11-12 |
 
 Note:
 - Prefixes: DB = database, TW = Twig layout, RP = read pages.
-- Tests run by `tests/database_test.php`: DB-06, DB-08 to DB-20, RP-02 to RP-05.
+- Tests run by `tests/database_test.php`: DB-06, DB-08 to DB-20, RP-02 to RP-05, RP-10 to RP-15.
 - All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01) were run manually, in phpMyAdmin or in the browser.

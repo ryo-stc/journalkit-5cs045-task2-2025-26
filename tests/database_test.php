@@ -56,3 +56,18 @@ echo (count($rows) === 1) ? "PASS get_reviewed_types returns 1 row\n" : "FAIL\n"
 echo ($rows[0]['title'] === 'Credit sale with VAT (GST)') ? "PASS first row has the right title\n" : "FAIL\n";
 echo ($rows[0]['category_name'] === 'Sales and receivables') ? "PASS first row has the right category name\n" : "FAIL\n";
 echo ($rows[0]['slug'] === 'credit-sale-with-vat') ? "PASS first row has the right slug\n" : "FAIL\n";
+
+// RP-10 to RP-15: get_reviewed_type and get_type_lines
+$row = get_reviewed_type('credit-sale-with-vat');
+echo ($row['title'] === 'Credit sale with VAT (GST)') ? "PASS get_reviewed_type returns the right title\n" : "FAIL\n";
+echo ($row['category_name'] === 'Sales and receivables') ? "PASS get_reviewed_type returns the right category name\n" : "FAIL\n";
+$missing = get_reviewed_type('no-such-slug');
+echo ($missing === null) ? "PASS a slug that doesn't exist returns null\n" : "FAIL\n";
+$attack = get_reviewed_type("' OR '1'='1");
+echo ($attack === null) ? "PASS SQL injection string returns null\n" : "FAIL\n";
+$draft = get_reviewed_type('draft-example');
+echo ($draft === null) ? "PASS a draft transaction is not displayed\n" : "FAIL\n";
+$lines = get_type_lines($row['transaction_type_id']);
+echo (count($lines) === 3) ? "PASS get_type_lines returns 3 lines\n" : "FAIL\n";
+echo ($lines[0]['account_name'] === 'Trade Receivables' && $lines[0]['side'] === 'debit') ? "PASS Trade receivables is on the debit side\n" : "FAIL\n";
+echo ($lines[2]['account_name'] === 'VAT (GST) Output' && $lines[2]['side'] === 'credit') ? "PASS VAT (GST) Output is on the credit side\n" : "FAIL\n";  

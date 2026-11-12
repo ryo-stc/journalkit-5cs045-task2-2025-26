@@ -79,3 +79,33 @@ function get_reviewed_types() {
             ORDER BY tt.title";
     return db_all($sql);
 }
+
+/**
+ * Get one reviewed transaction type by its slug, with its category name.
+ * Returns null if the slug does not exist or the entry is still a draft.
+ * 
+ * @param string $slug
+ * @return array|null
+ */
+function get_reviewed_type($slug) {
+    $sql = "SELECT tt.*, c.name AS category_name
+            FROM transaction_type tt
+            JOIN category c ON c.category_id = tt.category_id
+            WHERE tt.slug = ? AND tt.status = 'reviewed'";
+    return db_one($sql, [$slug]);
+}
+
+/**
+ * Get the lines of one transaction type in order, with account names
+ * 
+ * @param int $type_id
+ * @return array
+ */
+function get_type_lines($type_id) {
+    $sql = "SELECT l.line_order, a.name AS account_name, l.side, l.amount_description, l.condition_note
+            FROM transaction_type_line l
+            JOIN account a ON a.account_id = l.account_id
+            WHERE l.transaction_type_id = ?
+            ORDER BY l.line_order";
+    return db_all($sql, [$type_id]);
+}
