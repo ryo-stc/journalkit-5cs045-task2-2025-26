@@ -2,8 +2,15 @@
 
 {% block title %}Login{% endblock %}
 
-{%  block content %}
+{% block content %}
     <h2>Login</h2>
+
+    {% if error %}
+        <div class="alert alert-danger" role="alert">
+            {{ error }}
+        </div>
+    {% endif %}
+
     <form method="post" action="login.php">
         <label for="username" class="form-label">Username</label>
         <input type="text" class="form-control mb-3" name="username" id="username">
