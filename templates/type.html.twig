@@ -1,0 +1,44 @@
+{% extends "base.html.twig" %}
+
+{% block title %}{{ type.title }}{% endblock %}
+
+{% block content %}
+    <h2>{{ type.title }}</h2>
+
+    <p><strong>Category:</strong> {{ type.category_name }}</p>
+    <p><strong>VAT (GST):</strong> {{ type.vat_applicable ? 'Yes' : 'No'}}</p>
+    <p><strong>Last reviewed:</strong> {{ type.last_reviewed|default('Not reviewed yet') }}</p>
+
+    <h3>Summary</h3>
+    <p>{{ type.summary }}</p>
+
+    <h3>Applies when</h3>
+    <p>{{ type.applies_when }}</p>
+
+    <h3>Does not apply when</h3>
+    <p>{{ type.does_not_apply_when }}</p>
+
+    <h3>Journal entry</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Debit</th>
+                <th>Credit</th>
+                <th>Amount</th>
+                <th>Condition</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for line in lines %}
+                <tr>
+                    <td>{% if line.side == 'debit' %}{{ line.account_name }}{% endif %}</td>
+                    <td>{% if line.side == 'credit' %}{{ line.account_name }}{% endif %}</td>
+                    <td>{{ line.amount_description }}</td>
+                    <td>{{ line.condition_note }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <p><a href="{{ base_path }}/index.php">Back to the list</a></p>
+{% endblock %}
