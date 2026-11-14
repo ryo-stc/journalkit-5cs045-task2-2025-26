@@ -20,6 +20,15 @@ function render($template, $data = []) {
     echo $twig->render($template, $data);
 }
 
+/**
+ * Render a Twig template for a page not found.
+ */
+function render_404() {
+    http_response_code(404);
+    render('404.html.twig');
+    exit;
+}
+
 set_exception_handler(function (\Throwable $exception) use ($twig) {
     error_log(sprintf(
         "Uncaught Exception: %s | File: %s | Line: %d",
