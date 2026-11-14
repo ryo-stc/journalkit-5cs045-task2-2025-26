@@ -53,8 +53,9 @@
 | RP-22 | 3 Read pages | Set the summary to `<b>bold</b>`, reload the detail page, then restore it | Shown as visible text, and not as bold (output from the database is escaped) | PASS | 2026-11-14 |
 | AU-01 | 5 Authentication | get_user_by_username('admin') | A row with username admin and a hash starting with $2y$ | PASS | 2026-11-14 |
 | AU-02 | 5 Authentication | get_user_by_username('nobody') | Null | PASS | 2026-11-14 |
+| AU-03 | 5 Authentication | Open http://localhost/login.php by clicking the Login link in the nav from the home page | Login page shows the base layout and the login form with the username and password boxes. Password box shows dots, not the characters | PASS | 2026-11-14 |
 
 Note:
 - Prefixes: DB = database, TW = Twig layout, RP = read pages, AU = authentication.
 - Tests run by `tests/database_test.php`: DB-06, DB-08 to DB-20, RP-02 to RP-05, RP-10 to RP-15, AU-01 to AU-02.
-- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-16 to RP-22) were run manually, in phpMyAdmin or in the browser.
+- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-16 to RP-22, AU-03) were run manually, in phpMyAdmin or in the browser.

@@ -1,0 +1,14 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Login{% endblock %}
+
+{%  block content %}
+    <h2>Login</h2>
+    <form method="post" action="login.php">
+        <label for="username" class="form-label">Username</label>
+        <input type="text" class="form-control mb-3" name="username" id="username">
+        <label for="password" class="form-label">Password</label>
+        <input type="password" class="form-control mb-3" name="password" id="password">
+        <button type="submit" class="btn btn-primary">Login</button>
+    </form>
+{% endblock %}
