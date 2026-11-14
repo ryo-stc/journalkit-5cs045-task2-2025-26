@@ -37,7 +37,7 @@
 | RP-06 | 3 Read pages | Open the list page | Table with 1 row (reviewed entry): title, category, VAT (GST), summary. Draft is not shown | PASS | 2026-11-12 |
 | RP-07 | 3 Read pages | Check the title link address | Points to type.php?slug=credit-sale-with-vat | PASS | 2026-11-12 |
 | RP-08 | 3 Read pages | Set the only reviewed entry to draft, and reload | Message "No transaction types yet.". No table is displayed | PASS | 2026-11-12 |
-| RP-09 | 3 Read pages | Set the title to <b>bold</b>, a harmless test of HTML in stored data, and reload | Shown as visible text (output from the database is escaped) | PASS | 2026-11-12 |
+| RP-09 | 3 Read pages | Set the title to `<b>bold</b>`, a harmless test of HTML in stored data, and reload | Shown as visible text (output from the database is escaped) | PASS | 2026-11-12 |
 | RP-10 | 3 Read pages | get_reviewed_type('credit-sale-with-vat'): title | `Credit sale with VAT (GST)` | PASS | 2026-11-12 |
 | RP-11 | 3 Read pages | get_reviewed_type('credit-sale-with-vat'): category name | `Sales and receivables` (from the joined category table) | PASS | 2026-11-12 |
 | RP-12 | 3 Read pages | get_reviewed_type('no-such-slug') | Returns null | PASS | 2026-11-12 |
@@ -47,7 +47,7 @@
 | RP-16 | 3 Read pages | Open type.php with no slug | 404 page with the site layout. Status is 404 | PASS | 2026-11-12 |
 | RP-17 | 3 Read pages | Open type.php?slug=ABC (capitals break the slug pattern) | 404 page. Status is 404 | PASS | 2026-11-12 |
 | RP-18 | 3 Read pages | Open type.php?slug=no-such-slug | 404 page. Status is 404 | PASS | 2026-11-12 |
-| RP-19 | 3 Read pages | Open type.php?slug=draft-example (a draft entry) | 404 page. Status is 404 (drafts are hidden from visitors) | PASS | (2026-11-12) |
+| RP-19 | 3 Read pages | Open type.php?slug=draft-example (a draft entry) | 404 page. Status is 404 (drafts are hidden from visitors) | PASS | 2026-11-12 |
 | RP-20 | 3 Read pages | Open type.php?slug=credit-sale-with-vat | Shows title, category, VAT (GST) Yes, last reviewed date, the three texts, and 3 lines: Trade Receivables in Debit, Revenue and VAT (GST) Output in Credit | PASS | 2026-11-14 |
 | RP-21 | 3 Read pages | Click the title on the list page, and then the back link on the detail page | Detail page opens, and then the list page opens again | PASS | 2026-11-14 |
 | RP-22 | 3 Read pages | Set the summary to `<b>bold</b>`, reload the detail page, then restore it | Shown as visible text, and not as bold (output from the database is escaped) | PASS | 2026-11-14 |
