@@ -109,3 +109,13 @@ function get_type_lines($type_id) {
             ORDER BY l.line_order";
     return db_all($sql, [$type_id]);
 }
+
+/**
+ * Get the user by its username, with its password hash.
+ * @param string $username
+ * @return array|null
+ */
+function get_user_by_username($username) {
+    $sql = "SELECT user_id, username, password_hash FROM user WHERE username = ?";
+    return db_one($sql, [$username]);
+}

@@ -70,4 +70,10 @@ echo ($draft === null) ? "PASS a draft transaction is not displayed\n" : "FAIL\n
 $lines = get_type_lines($row['transaction_type_id']);
 echo (count($lines) === 3) ? "PASS get_type_lines returns 3 lines\n" : "FAIL\n";
 echo ($lines[0]['account_name'] === 'Trade Receivables' && $lines[0]['side'] === 'debit') ? "PASS Trade receivables is on the debit side\n" : "FAIL\n";
-echo ($lines[2]['account_name'] === 'VAT (GST) Output' && $lines[2]['side'] === 'credit') ? "PASS VAT (GST) Output is on the credit side\n" : "FAIL\n";  
+echo ($lines[2]['account_name'] === 'VAT (GST) Output' && $lines[2]['side'] === 'credit') ? "PASS VAT (GST) Output is on the credit side\n" : "FAIL\n";
+
+// AU-01 to AU-02: get_user_by_username
+$admin = get_user_by_username('admin');
+echo ($admin['username'] === 'admin' && str_starts_with($admin['password_hash'], '$2y$')) ? "PASS Username is admin and its hash starts with $2y$\n" : "FAIL\n";
+$nobody = get_user_by_username('nobody');
+echo ($nobody === null) ? "PASS there is no such user\n" : "FAIL\n";
