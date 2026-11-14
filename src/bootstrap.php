@@ -1,5 +1,12 @@
 <?php
 
+session_set_cookie_params([
+    'httponly' => true,
+    'samesite' => 'Lax',
+    'secure' => false, // 'secure' => true would be used in production.
+]);
+session_start();
+
 require __DIR__ . '/../vendor/autoload.php';
 $config = require __DIR__ . '/../config/config.php';
 require __DIR__ . '/../src/database.php';

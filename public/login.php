@@ -18,7 +18,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $user = get_user_by_username($username);
 
     if ($user && password_verify($password, $user['password_hash'])) {
-        echo "Login OK";
+        session_regenerate_id(true);
+        $_SESSION['user_id'] = $user['user_id'];
+        header('Location: index.php');
         exit;
     } else {
         $error = "Invalid username or password.";

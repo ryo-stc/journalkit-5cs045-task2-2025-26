@@ -59,9 +59,12 @@
 | AU-06 | 5 Authentication | Submit username `nobody` with any password | Same message as AU-05 (the page does not reveal that the user does not exist). No PHP warning | PASS | 2026-11-14 |
 | AU-07 | 5 Authentication | Submit with both boxes empty | Same message as AU-05 | PASS | 2026-11-14 |
 | AU-08 | 5 Authentication | Submit the injection string `' OR '1'='1` as the username | Same message as AU-05. No SQL error (the string is treated as plain text) | PASS | 2026-11-14 |
-| AU-09 | 5 Authentication | Submit username `admin` with the correct password | Page shows only "Login OK" (temporary until sessions are added) | PASS | 2026-11-14 |
+| AU-09 | 5 Authentication | Submit username `admin` with the correct password | Page shows only "Login OK" (temporary until sessions are added). Update: replaced by AU-10 | SUPERSEDED | 2026-11-14 |
+| AU-10 | 5 Authentication | Log in as `admin` with the correct password, and compare the PHPSESSID cookie value before and after (DevTools -> Application -> Cookies) | Lands on the home page. The PHPSESSID value is different after login (session id was regenerated) | PASS | 2026-11-14 |
+| AU-11 | 5 Authentication | After login, look at the PHPSESSID cookie flags in DevTools | HttpOnly is ticked and SameSite is Lax | PASS | 2026-11-14 |
+| AU-12 | 5 Authentication | Submit username `admin` with a wrong password | Stays on login.php with "Invalid username or password." and no redirect | PASS | 2026-11-14 |
 
 Note:
 - Prefixes: DB = database, TW = Twig layout, RP = read pages, AU = authentication.
 - Tests run by `tests/database_test.php`: DB-06, DB-08 to DB-20, RP-02 to RP-05, RP-10 to RP-15, AU-01 to AU-02.
-- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-16 to RP-22, AU-03 to AU-09) were run manually, in phpMyAdmin or in the browser.
+- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-16 to RP-22, AU-03 to AU-12) were run manually, in phpMyAdmin or in the browser.
