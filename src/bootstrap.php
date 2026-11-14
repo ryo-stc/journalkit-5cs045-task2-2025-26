@@ -16,6 +16,7 @@ $twig = new \Twig\Environment($loader, [
     'strict_variables' => true,
 ]);
 $twig->addGlobal('base_path', $config['base_path']);
+$twig->addGlobal('logged_in', isset($_SESSION['user_id']));
 
 /**
  * Render a Twig template with the given data.
