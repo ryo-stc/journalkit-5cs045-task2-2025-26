@@ -44,8 +44,15 @@
 | RP-13 | 3 Read pages | get_reviewed_type('draft-example'), an entry that exists but is a draft | Returns null (visitors cannot see drafts) | PASS | 2026-11-12 |
 | RP-14 | 3 Read pages | get_reviewed_type with the injection string `' OR '1'='1` as the slug | Returns null (the string is treated as plain text, not as SQL) | PASS | 2026-11-12 |
 | RP-15 | 3 Read pages | get_type_lines() for the credit sale entry | 3 lines in order: Trade Receivables (debit), Revenue (credit), VAT (GST) Output (credit) | PASS | 2026-11-12 |
+| RP-16 | 3 Read pages | Open type.php with no slug | 404 page with the site layout. Status is 404 | PASS | 2026-11-12 |
+| RP-17 | 3 Read pages | Open type.php?slug=ABC (capitals break the slug pattern) | 404 page. Status is 404 | PASS | 2026-11-12 |
+| RP-18 | 3 Read pages | Open type.php?slug=no-such-slug | 404 page. Status is 404 | PASS | 2026-11-12 |
+| RP-19 | 3 Read pages | Open type.php?slug=draft-example (a draft entry) | 404 page. Status is 404 (drafts are hidden from visitors) | PASS | (2026-11-12) |
+| RP-20 | 3 Read pages | Open type.php?slug=credit-sale-with-vat | Shows title, category, VAT (GST) Yes, last reviewed date, the three texts, and 3 lines: Trade Receivables in Debit, Revenue and VAT (GST) Output in Credit | PASS | 2026-11-14 |
+| RP-21 | 3 Read pages | Click the title on the list page, and then the back link on the detail page | Detail page opens, and then the list page opens again | PASS | 2026-11-14 |
+| RP-22 | 3 Read pages | Set the summary to `<b>bold</b>`, reload the detail page, then restore it | Shown as visible text, and not as bold (output from the database is escaped) | PASS | 2026-11-14 |
 
 Note:
 - Prefixes: DB = database, TW = Twig layout, RP = read pages.
 - Tests run by `tests/database_test.php`: DB-06, DB-08 to DB-20, RP-02 to RP-05, RP-10 to RP-15.
-- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01) were run manually, in phpMyAdmin or in the browser.
+- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-16 to RP-22) were run manually, in phpMyAdmin or in the browser.
