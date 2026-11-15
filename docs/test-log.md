@@ -85,8 +85,10 @@
 | SC-02 | 7 Security headers | Look at the same Response Headers for X-Powered-By | No X-Powered-By header (the PHP version is hidden) | PASS | 2026-11-15 |
 | SC-03 | 7 Security headers | Look at the same Response Headers for Content-Security-Policy | The header is listed with default-src 'self' and frame-ancestors 'self' | PASS | 2026-11-15 |
 | SC-04 | 7 Security headers | Open the home, detail and login pages with the CSP on, and check the Console | Pages look the same (Bootstrap styling intact). No Content Security Policy errors in the Console | PASS | 2026-11-15 |
+| AD-01 | 8 Create form | get_categories() | Returns 8 rows | PASS | 2026-11-15 |
+| AD-02 | 8 Create form | get_categories(): keys of the first row | The row has the keys category_id and name | PASS | 2026-11-15 |
 
 Note:
-- Prefixes: DB = database, TW = Twig layout, RP = read pages, AU = authentication, SC = security.
+- Prefixes: DB = database, TW = Twig layout, RP = read pages, AU = authentication, SC = security, AD = admin.
 - Tests run by `tests/database_test.php`: DB-06, DB-08 to DB-20, RP-02 to RP-05, RP-10 to RP-15, AU-01 to AU-02.
-- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-16 to RP-22, AU-03 to AU-30, SC-01 to SC-04) were run manually, in phpMyAdmin or in the browser.
+- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-16 to RP-22, AU-03 to AU-30, SC-01 to SC-04, AD-01 to AD-02) were run manually, in phpMyAdmin or in the browser.

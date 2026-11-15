@@ -119,3 +119,12 @@ function get_user_by_username($username) {
     $sql = "SELECT user_id, username, password_hash FROM user WHERE username = ?";
     return db_one($sql, [$username]);
 }
+
+/**
+ * Get the category by its id and name.
+ * @return array
+ */
+function get_categories() {
+    $sql = "SELECT category_id, name FROM category ORDER BY name";
+    return db_all($sql);
+}

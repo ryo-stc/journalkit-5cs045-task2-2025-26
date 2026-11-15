@@ -77,3 +77,8 @@ $admin = get_user_by_username('admin');
 echo ($admin['username'] === 'admin' && str_starts_with($admin['password_hash'], '$2y$')) ? "PASS Username is admin and its hash starts with $2y$\n" : "FAIL\n";
 $nobody = get_user_by_username('nobody');
 echo ($nobody === null) ? "PASS there is no such user\n" : "FAIL\n";
+
+// AD-01 to AD-02: get_categories
+echo (count(get_categories()) === 8) ? "PASS get_categories returns 8 rows\n" : "FAIL\n";
+$rows = get_categories();
+echo (isset($rows[0]['category_id']) && isset($rows[0]['name'])) ? "PASS the first row has the keys category_id and name\n" : "FAIL\n";
