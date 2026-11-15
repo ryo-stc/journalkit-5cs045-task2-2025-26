@@ -68,8 +68,12 @@
 | AU-15 | 5 Authentication | Click Logout while logged in | Lands on the home page and the nav shows Login again | PASS | 2026-11-14 |
 | AU-16 | 5 Authentication | Open http://localhost/logout.php directly while logged out | No error. Lands on the home page | PASS | 2026-11-14 |
 | AU-17 | 5 Authentication | Log in, then open type.php with no slug (the 404 page) and look at the nav | The 404 page nav shows Logout (the logged_in value is available on every page) | PASS | 2026-11-14 |
+| AU-18 | 5 Authentication | Log out, and open http://localhost/admin/index.php | Redirected to the login page. No admin content is shown | PASS | 2026-11-15 |
+| AU-19 | 5 Authentication | Log in as `admin`, and open http://localhost/admin/index.php | Admin page is shown | PASS | 2026-11-15 |
+| AU-20 | 5 Authentication | Log in, click Logout, and open the admin URL again | Redirected to the login page | PASS | 2026-11-15 |
+| AU-21 | 5 Authentication | Open the admin URL in a private window with no session | Redirected to the login page | PASS | 2026-11-15 |
 
 Note:
 - Prefixes: DB = database, TW = Twig layout, RP = read pages, AU = authentication.
 - Tests run by `tests/database_test.php`: DB-06, DB-08 to DB-20, RP-02 to RP-05, RP-10 to RP-15, AU-01 to AU-02.
-- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-16 to RP-22, AU-03 to AU-16) were run manually, in phpMyAdmin or in the browser.
+- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-16 to RP-22, AU-03 to AU-21) were run manually, in phpMyAdmin or in the browser.

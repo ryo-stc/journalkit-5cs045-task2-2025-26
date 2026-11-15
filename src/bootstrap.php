@@ -10,6 +10,7 @@ session_start();
 require __DIR__ . '/../vendor/autoload.php';
 $config = require __DIR__ . '/../config/config.php';
 require __DIR__ . '/../src/database.php';
+require __DIR__ . '/../src/auth.php';
 $loader = new \Twig\Loader\FilesystemLoader(__DIR__ . '/../templates');
 $twig = new \Twig\Environment($loader, [
     'autoescape' => 'html',
