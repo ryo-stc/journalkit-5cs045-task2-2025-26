@@ -128,3 +128,12 @@ function get_categories() {
     $sql = "SELECT category_id, name FROM category ORDER BY name";
     return db_all($sql);
 }
+
+/**
+ * Get all accounts, sorted by name.
+ * @return array
+ */
+function get_accounts() {
+    $sql = "SELECT account_id, name FROM account ORDER BY name";
+    return db_all($sql);
+}

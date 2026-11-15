@@ -6,19 +6,19 @@
     <h2>Add a transaction type</h2>
     <form method="post" action="create.php">
         <label for="title" class="form-label">Title:</label>
-        <input type="text" class="form-control mb-3" id="title" name="title" required>
+        <input type="text" class="form-control mb-3" id="title" name="title" required placeholder="For example, Credit sale with VAT (GST)">
         
         <label for="slug" class="form-label">Slug:</label>
-        <input type="text" class="form-control mb-3" id="slug" name="slug" required>
+        <input type="text" class="form-control mb-3" id="slug" name="slug" required placeholder="For example, credit-sale-with-vat (lowercase letters, numbers and hyphens only)">
 
         <label for="summary" class="form-label">Summary:</label>
-        <textarea id="summary" class="form-control mb-3" name="summary" rows="4"></textarea>
+        <textarea id="summary" class="form-control mb-3" name="summary" rows="4" placeholder="For example, Record a sale where the customer pays later"></textarea>
 
         <label for="applies_when" class="form-label">Applies when:</label>
-        <textarea id="applies_when" class="form-control mb-3" name="applies_when" rows="4"></textarea>
+        <textarea id="applies_when" class="form-control mb-3" name="applies_when" rows="4" placeholder="For example, goods or services are sold to a GST-registered customer who pays later on credit terms."></textarea>
 
         <label for="does_not_apply_when" class="form-label">Does not apply when:</label>
-        <textarea id="does_not_apply_when" class="form-control mb-3" name="does_not_apply_when" rows="4"></textarea>
+        <textarea id="does_not_apply_when" class="form-control mb-3" name="does_not_apply_when" rows="4" placeholder="For example, the customer pays at once (use a cash sale) or the sale is zero-rated or exempt."></textarea>
 
         <label for="category_id" class="form-label">Category:</label>
         <select id="category_id" class="form-select mb-3" name="category_id">

@@ -82,3 +82,8 @@ echo ($nobody === null) ? "PASS there is no such user\n" : "FAIL\n";
 echo (count(get_categories()) === 8) ? "PASS get_categories returns 8 rows\n" : "FAIL\n";
 $rows = get_categories();
 echo (isset($rows[0]['category_id']) && isset($rows[0]['name'])) ? "PASS the first row has the keys category_id and name\n" : "FAIL\n";
+
+// AD-06 to AD-07: get_accounts
+echo (count(get_accounts()) === 24) ? "PASS get_accounts returns 24 rows\n" : "FAIL\n";
+$rows = get_accounts();
+echo (isset($rows[0]['account_id']) && isset($rows[0]['name'])) ? "PASS the first row has the keys account_id and name\n" : "FAIL\n";
