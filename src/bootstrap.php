@@ -7,6 +7,17 @@ session_set_cookie_params([
 ]);
 session_start();
 
+// Stops the browser guessing the file types
+header("X-Content-Type-Options: nosniff");
+// Stops other sites embedding the page in a frame
+header("X-Frame-Options: SAMEORIGIN");
+// Limits what address information is sent to other sites
+header("Referrer-Policy: strict-origin-when-cross-origin");
+// Hides PHP version
+header_remove('X-Powered-By');
+// Only allows content (scripts, styles, images) from this site
+header("Content-Security-Policy: default-src 'self'; frame-ancestors 'self'");
+
 require __DIR__ . '/../vendor/autoload.php';
 $config = require __DIR__ . '/../config/config.php';
 require __DIR__ . '/../src/database.php';

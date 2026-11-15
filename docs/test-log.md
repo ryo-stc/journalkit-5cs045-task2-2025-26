@@ -81,8 +81,12 @@
 | AU-28 | 6 Captcha | In DevTools, search the Elements tab for `website` | The trap input exists with type="text" | PASS | 2026-11-15 |
 | AU-29 | 6 Captcha | Log in with the correct username, password and captcha answer, with the trap left empty | Redirected to the home page. The nav shows Logout | PASS | 2026-11-15 |
 | AU-30 | 6 Captcha | Put `value="bot"` in the trap box with DevTools, and submit with everything else correct | "Invalid username or password." is shown. Not logged in | PASS | 2026-11-15 |
+| SC-01 | 7 Security headers | Open index.php, DevTools, Network tab, first request, Response Headers | X-Content-Type-Options: nosniff, X-Frame-Options: SAMEORIGIN and Referrer-Policy: strict-origin-when-cross-origin are listed | PASS | 2026-11-15 |
+| SC-02 | 7 Security headers | Look at the same Response Headers for X-Powered-By | No X-Powered-By header (the PHP version is hidden) | PASS | 2026-11-15 |
+| SC-03 | 7 Security headers | Look at the same Response Headers for Content-Security-Policy | The header is listed with default-src 'self' and frame-ancestors 'self' | PASS | 2026-11-15 |
+| SC-04 | 7 Security headers | Open the home, detail and login pages with the CSP on, and check the Console | Pages look the same (Bootstrap styling intact). No Content Security Policy errors in the Console | PASS | 2026-11-15 |
 
 Note:
-- Prefixes: DB = database, TW = Twig layout, RP = read pages, AU = authentication.
+- Prefixes: DB = database, TW = Twig layout, RP = read pages, AU = authentication, SC = security.
 - Tests run by `tests/database_test.php`: DB-06, DB-08 to DB-20, RP-02 to RP-05, RP-10 to RP-15, AU-01 to AU-02.
-- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-16 to RP-22, AU-03 to AU-30) were run manually, in phpMyAdmin or in the browser.
+- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-16 to RP-22, AU-03 to AU-30, SC-01 to SC-04) were run manually, in phpMyAdmin or in the browser.
