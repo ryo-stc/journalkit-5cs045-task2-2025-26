@@ -121,7 +121,7 @@ function get_user_by_username($username) {
 }
 
 /**
- * Get the category by its id and name.
+ * Get all categories, sorted by name.
  * @return array
  */
 function get_categories() {
