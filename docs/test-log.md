@@ -77,8 +77,12 @@
 | AU-24 | 6 Captcha | Submit the correct captcha answer with a wrong password | "Invalid username or password." is shown | PASS | 2026-11-15 |
 | AU-25 | 6 Captcha | Submit the correct username, password and captcha answer | Redirected to the home page. The nav shows Logout | PASS | 2026-11-15 |
 | AU-26 | 6 Captcha | Submit a wrong password, and look at the question on the page that comes back | The question has changed (a new question is generated for every page load) | PASS | 2026-11-15 |
+| AU-27 | 6 Captcha | Open login.php and look at the page and the Tab order | The trap box is not visible. Tab skips it (username, password, captcha, button) | PASS | 2026-11-15 |
+| AU-28 | 6 Captcha | In DevTools, search the Elements tab for `website` | The trap input exists with type="text" | PASS | 2026-11-15 |
+| AU-29 | 6 Captcha | Log in with the correct username, password and captcha answer, with the trap left empty | Redirected to the home page. The nav shows Logout | PASS | 2026-11-15 |
+| AU-30 | 6 Captcha | Put `value="bot"` in the trap box with DevTools, and submit with everything else correct | "Invalid username or password." is shown. Not logged in | PASS | 2026-11-15 |
 
 Note:
 - Prefixes: DB = database, TW = Twig layout, RP = read pages, AU = authentication.
 - Tests run by `tests/database_test.php`: DB-06, DB-08 to DB-20, RP-02 to RP-05, RP-10 to RP-15, AU-01 to AU-02.
-- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-16 to RP-22, AU-03 to AU-26) were run manually, in phpMyAdmin or in the browser.
+- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-16 to RP-22, AU-03 to AU-30) were run manually, in phpMyAdmin or in the browser.

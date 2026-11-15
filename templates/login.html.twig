@@ -18,6 +18,9 @@
         <input type="password" class="form-control mb-3" name="password" id="password">
         <label for="captcha">What is {{ captcha_question }}?</label>
         <input type="text" class="form-control mb-3" name="captcha" id="captcha">
+        <div class="trap">
+            <input type="text" name="website" id="website" tabindex="-1" autocomplete="off">
+        </div>
         <button type="submit" class="btn btn-primary">Login</button>
     </form>
 {% endblock %}

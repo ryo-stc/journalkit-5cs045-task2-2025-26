@@ -13,23 +13,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $password = $_POST['password'];
     }
 
-    $captcha = '';
-    if (isset($_POST['captcha']) && is_string($_POST['captcha'])) {
-        $captcha = trim($_POST['captcha']);
-        if (!isset($_SESSION['captcha_answer']) || $captcha !== (string)$_SESSION['captcha_answer']) {
-            $error = "Incorrect answer to the maths question.";
-        } else {
-            $username = trim($username);
-
-            $user = get_user_by_username($username);
-
-            if ($user && password_verify($password, $user['password_hash'])) {
-                session_regenerate_id(true);
-                $_SESSION['user_id'] = $user['user_id'];
-                header('Location: index.php');
-                exit;
+    $website = '';
+    if (isset($_POST['website']) && is_string($_POST['website'])) {
+        $website = $_POST['website'];
+    }
+    if ($website !== '') {
+        $error = "Invalid username or password.";
+    } else {
+        $captcha = '';
+        if (isset($_POST['captcha']) && is_string($_POST['captcha'])) {
+            $captcha = trim($_POST['captcha']);
+            if (!isset($_SESSION['captcha_answer']) || $captcha !== (string)$_SESSION['captcha_answer']) {
+                $error = "Incorrect answer to the maths question.";
             } else {
-                $error = "Invalid username or password.";
+                $username = trim($username);
+
+                $user = get_user_by_username($username);
+
+                if ($user && password_verify($password, $user['password_hash'])) {
+                    session_regenerate_id(true);
+                    $_SESSION['user_id'] = $user['user_id'];
+                    header('Location: index.php');
+                    exit;
+                } else {
+                    $error = "Invalid username or password.";
+                }
             }
         }
     }
