@@ -94,8 +94,11 @@
 | AD-06 | 8 Create form | get_accounts() | Returns 24 rows | PASS | 2026-11-15 |
 | AD-07 | 8 Create form | get_accounts(): keys of the first row | The row has the keys account_id and name | PASS | 2026-11-15 |
 | AD-08 | 8 Create form | Open create.php and look at the title, slug, summary, applies when and does not apply when boxes | Each empty box shows grey example text. The text disappears when typing and returns when the box becomes empty | PASS | 2026-11-15 |
+| AD-09 | 8 Create form | Open create.php and look at the Journal lines section | Four rows appear above the Submit button, each with Account, Side, Amount and Condition fields | PASS | 2026-11-15 |
+| AD-10 | 8 Create form | Open an Account dropdown | "-- none --" as default and the 24 accounts alphabetically in dropdown | PASS | 2026-11-15 |
+| AD-11 | 8 Create form | Inspect an account option in DevTools | The option value is the account id (for example, value="7"), not the account name | PASS | 2026-11-15 |
 
 Note:
 - Prefixes: DB = database, TW = Twig layout, RP = read pages, AU = authentication, SC = security, AD = admin.
 - Tests run by `tests/database_test.php`: DB-06, DB-08 to DB-20, RP-02 to RP-05, RP-10 to RP-15, AU-01 to AU-02, AD-06 to AD-07.
-- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-16 to RP-22, AU-03 to AU-30, SC-01 to SC-05, AD-01 to AD-05, AD-08) were run manually, in phpMyAdmin or in the browser.
+- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-16 to RP-22, AU-03 to AU-30, SC-01 to SC-05, AD-01 to AD-05, AD-11) were run manually, in phpMyAdmin or in the browser.

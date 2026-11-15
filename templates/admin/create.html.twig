@@ -35,6 +35,35 @@
             <option value="draft">Draft</option>
             <option value="reviewed">Reviewed</option>
         </select>
+
+        <h3>Journal lines</h3>
+        <p>Fill at least two rows. Leave unused rows blank.</p>
+        
+        {% for i in 1..4 %}
+            <div class="row mb-3">
+                <div class="col-md-3">
+                    <select name="line_account[]" class="form-select" aria-label="Account">
+                        <option value="">-- none --</option>
+                        {% for account in accounts %}
+                            <option value="{{ account.account_id }}">{{ account.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <select name="line_side[]" class="form-select" aria-label="Side">
+                        <option value="debit">Debit</option>
+                        <option value="credit">Credit</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <input type="text" name="line_amount[]" class="form-control" aria-label="Amount" placeholder="For example, Invoice total">
+                </div>
+                <div class="col-md-4">
+                    <input type="text" name="line_condition[]" class="form-control" aria-label="Condition" placeholder="For example, Only if the sale is subject to GST.">
+                </div>
+            </div>
+        {% endfor %}
+
         <button type="submit" class="btn btn-primary">Submit</button>
     </form>
 {% endblock %}
