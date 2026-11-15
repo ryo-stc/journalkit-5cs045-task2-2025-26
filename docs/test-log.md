@@ -72,8 +72,13 @@
 | AU-19 | 5 Authentication | Log in as `admin`, and open http://localhost/admin/index.php | Admin page is shown | PASS | 2026-11-15 |
 | AU-20 | 5 Authentication | Log in, click Logout, and open the admin URL again | Redirected to the login page | PASS | 2026-11-15 |
 | AU-21 | 5 Authentication | Open the admin URL in a private window with no session | Redirected to the login page | PASS | 2026-11-15 |
+| AU-22 | 6 Captcha | Reload login.php several times | The maths question changes every time (for example "What is 3 + 7?") | PASS | 2026-11-15 |
+| AU-23 | 6 Captcha | Submit the correct username and password with a wrong captcha answer | "Incorrect answer to the maths question." is shown. Stays on the login page. Not logged in | PASS | 2026-11-15 |
+| AU-24 | 6 Captcha | Submit the correct captcha answer with a wrong password | "Invalid username or password." is shown | PASS | 2026-11-15 |
+| AU-25 | 6 Captcha | Submit the correct username, password and captcha answer | Redirected to the home page. The nav shows Logout | PASS | 2026-11-15 |
+| AU-26 | 6 Captcha | Submit a wrong password, and look at the question on the page that comes back | The question has changed (a new question is generated for every page load) | PASS | 2026-11-15 |
 
 Note:
 - Prefixes: DB = database, TW = Twig layout, RP = read pages, AU = authentication.
 - Tests run by `tests/database_test.php`: DB-06, DB-08 to DB-20, RP-02 to RP-05, RP-10 to RP-15, AU-01 to AU-02.
-- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-16 to RP-22, AU-03 to AU-21) were run manually, in phpMyAdmin or in the browser.
+- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-16 to RP-22, AU-03 to AU-26) were run manually, in phpMyAdmin or in the browser.
