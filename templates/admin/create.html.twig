@@ -1,0 +1,40 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Add a transaction type{% endblock %}
+
+{% block content %}
+    <h2>Add a transaction type</h2>
+    <form method="post" action="create.php">
+        <label for="title" class="form-label">Title:</label>
+        <input type="text" class="form-control mb-3" id="title" name="title" required>
+        
+        <label for="slug" class="form-label">Slug:</label>
+        <input type="text" class="form-control mb-3" id="slug" name="slug" required>
+
+        <label for="summary" class="form-label">Summary:</label>
+        <textarea id="summary" class="form-control mb-3" name="summary" rows="4"></textarea>
+
+        <label for="applies_when" class="form-label">Applies when:</label>
+        <textarea id="applies_when" class="form-control mb-3" name="applies_when" rows="4"></textarea>
+
+        <label for="does_not_apply_when" class="form-label">Does not apply when:</label>
+        <textarea id="does_not_apply_when" class="form-control mb-3" name="does_not_apply_when" rows="4"></textarea>
+
+        <label for="category_id" class="form-label">Category:</label>
+        <select id="category_id" class="form-select mb-3" name="category_id">
+            {% for category in categories %}
+                <option value="{{ category.category_id }}">{{ category.name }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="vat_applicable" class="form-label">VAT (GST) applies:</label>
+        <input type="checkbox" id="vat_applicable" name="vat_applicable" value="1">
+
+        <label for="status" class="form-label">Status:</label>
+        <select id="status" class="form-select mb-3" name="status">
+            <option value="draft">Draft</option>
+            <option value="reviewed">Reviewed</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+{% endblock %}

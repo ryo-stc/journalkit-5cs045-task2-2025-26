@@ -87,8 +87,12 @@
 | SC-04 | 7 Security headers | Open the home, detail and login pages with the CSP on, and check the Console | Pages look the same (Bootstrap styling intact). No Content Security Policy errors in the Console | PASS | 2026-11-15 |
 | AD-01 | 8 Create form | get_categories() | Returns 8 rows | PASS | 2026-11-15 |
 | AD-02 | 8 Create form | get_categories(): keys of the first row | The row has the keys category_id and name | PASS | 2026-11-15 |
+| AD-03 | 8 Create form | Log out, and then open http://localhost/admin/create.php | Redirected to the login page | PASS | 2026-11-15 |
+| AD-04 | 8 Create form | Log in and open http://localhost/admin/create.php | The form shows in the site layout with all fields. No error | PASS | 2026-11-15 |
+| AD-05 | 8 Create form | Look at the category dropdown | Lists the 8 categories alphabetically | PASS | 2026-11-15 |
+| SC-05 | 7 Security headers | Open create.php with the CSP on and check the Console | First run: CSP blocked Bootstrap's embedded dropdown arrow image (img-src fell back to default-src 'self'). Fixed by adding img-src 'self' data:. After the fix, no errors, and arrows are shown | PASS | 2026-11-15 |
 
 Note:
 - Prefixes: DB = database, TW = Twig layout, RP = read pages, AU = authentication, SC = security, AD = admin.
 - Tests run by `tests/database_test.php`: DB-06, DB-08 to DB-20, RP-02 to RP-05, RP-10 to RP-15, AU-01 to AU-02.
-- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-16 to RP-22, AU-03 to AU-30, SC-01 to SC-04, AD-01 to AD-02) were run manually, in phpMyAdmin or in the browser.
+- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-16 to RP-22, AU-03 to AU-30, SC-01 to SC-05, AD-01 to AD-05) were run manually, in phpMyAdmin or in the browser.
