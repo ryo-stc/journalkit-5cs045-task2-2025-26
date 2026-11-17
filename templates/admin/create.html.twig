@@ -26,7 +26,7 @@
         <textarea id="summary" class="form-control mb-3" name="summary" rows="4" placeholder="For example, Record a sale where the customer pays later">{{ old.summary }}</textarea>
 
         <label for="applies_when" class="form-label">Applies when:</label>
-        <textarea id="applies_when" class="form-control mb-3" name="applies_when" rows="4" placeholder="For example, goods or services are sold to a GST-registered customer who pays later on credit terms.">{{ old.applies_when }}</textarea>
+        <textarea id="applies_when" class="form-control mb-3" name="applies_when" rows="4" placeholder="For example, goods or services are sold to a VAT(GST)-registered customer who pays later on credit terms.">{{ old.applies_when }}</textarea>
 
         <label for="does_not_apply_when" class="form-label">Does not apply when:</label>
         <textarea id="does_not_apply_when" class="form-control mb-3" name="does_not_apply_when" rows="4" placeholder="For example, the customer pays at once (use a cash sale) or the sale is zero-rated or exempt.">{{ old.does_not_apply_when }}</textarea>
@@ -52,6 +52,12 @@
         <h3>Journal lines</h3>
         <p>Fill at least two rows. Leave unused rows blank.</p>
         
+        <div class="row mb-1 fw-bold d-none d-md-flex">
+            <div class="col-md-3">Account</div>
+            <div class="col-md-3">Debit or Credit</div>
+            <div class="col-md-3">Amount</div>
+            <div class="col-md-3">Condition (optional)</div>
+        </div>
         {% for i in 1..4 %}
             <div class="row mb-3">
                 <div class="col-md-3">
@@ -72,7 +78,7 @@
                     <input type="text" name="line_amount[]" class="form-control" aria-label="Amount" placeholder="For example, Invoice total">
                 </div>
                 <div class="col-md-4">
-                    <input type="text" name="line_condition[]" class="form-control" aria-label="Condition" placeholder="For example, Only if the sale is subject to GST.">
+                    <input type="text" name="line_condition[]" class="form-control" aria-label="Condition" placeholder="For example, Only if the sale is subject to VAT (GST).">
                 </div>
             </div>
         {% endfor %}

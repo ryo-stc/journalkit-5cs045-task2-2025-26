@@ -111,8 +111,16 @@
 | AD-23 | 9 Input filtering | Submit with an empty summary, `x` in Applies when, `y` in Does not apply when, and a valid title and slug | "Summary is required." is shown. The `x` and `y` are still in their boxes, with no leading blank lines | PASS | 2026-11-17 |
 | AD-24 | 9 Input filtering | Submit with a summary longer than 1000 characters | The summary length message is shown | PASS | 2026-11-17 |
 | AD-25 | 9 Input filtering | Open create.php normally | All three text boxes are empty and show their grey placeholders | PASS | 2026-11-17 |
+| AD-26 | 9 Input filtering | Submit a valid title, slug and summary with all four line rows blank | "Please fill at least 2 lines." is shown | PASS | 2026-11-17 |
+| AD-27 | 9 Input filtering | Submit with only one line row filled in (an account and an amount) | "Please fill at least 2 lines." is shown | PASS | 2026-11-17 |
+| AD-28 | 9 Input filtering | Fill a row with only an amount (no account) and a second row fully | "Line N: please choose an account." is shown for the incomplete row | PASS | 2026-11-17 |
+| AD-29 | 9 Input filtering | Fill a row with an account but no amount description | "Line N: The amount description is required." is shown | PASS | 2026-11-17 |
+| AD-30 | 9 Input filtering | Fill two rows, both Debit, with accounts and amounts | "Please fill at least 1 debit and 1 credit." is shown | PASS | 2026-11-17 |
+| AD-31 | 9 Input filtering | Fill two rows, both Credit, with accounts and amounts | The same debit and credit message is shown | PASS | 2026-11-17 |
+| AD-32 | 9 Input filtering | Fill two rows, one Debit and one Credit, with accounts and amounts | No line message, and no debit and credit message | PASS | 2026-11-17 |
+| AD-33 | 9 Input filtering | Fill three rows (two Debit and one Credit) with accounts and amounts | No error message | PASS | 2026-11-17 |
 
 Note:
 - Prefixes: DB = database, TW = Twig layout, RP = read pages, AU = authentication, SC = security, AD = admin.
 - Tests run by `tests/database_test.php`: DB-06, DB-08 to DB-20, RP-02 to RP-05, RP-10 to RP-15, AU-01 to AU-02, AD-01 to AD-02, AD-06 to AD-07.
-- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-06 to RP-09, RP-16 to RP-22, AU-03 to AU-30 (AU-09 is superseded), SC-01 to SC-05, AD-03 to AD-05, AD-08 to AD-25) were run manually, in phpMyAdmin or in the browser.
+- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-06 to RP-09, RP-16 to RP-22, AU-03 to AU-30 (AU-09 is superseded), SC-01 to SC-05, AD-03 to AD-05, AD-08 to AD-33) were run manually, in phpMyAdmin or in the browser.

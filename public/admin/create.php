@@ -5,6 +5,7 @@ require_login();
 $errors = [];
 
 $categories = get_categories();
+$accounts = get_accounts();
 
 $old = ['title' => '', 'slug' => '', 'summary' => '', 'applies_when' => '', 'does_not_apply_when' => '', 'category_id' => '', 'status' => 'draft', 'vat_applicable' => 0];
 
@@ -78,7 +79,66 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (mb_strlen($does_not_apply_when) > 2000) {
         $errors[] = 'Texts in "Does not apply when" must be 2000 characters or fewer.';
     }
+
+    $lines = [];
+    for ($i = 0; $i < 4; $i++) {
+        $account = '';
+        if (isset($_POST['line_account'][$i]) && is_string($_POST['line_account'][$i])) {
+            $account = trim($_POST['line_account'][$i]);
+        }
+        $side = '';
+        if (isset($_POST['line_side'][$i]) && is_string($_POST['line_side'][$i])) {
+            $side = trim($_POST['line_side'][$i]);
+        }
+        $amount = '';
+        if (isset($_POST['line_amount'][$i]) && is_string($_POST['line_amount'][$i])) {
+            $amount = trim($_POST['line_amount'][$i]);
+        }
+        $condition = '';
+        if (isset($_POST['line_condition'][$i]) && is_string($_POST['line_condition'][$i])) {
+            $condition = trim($_POST['line_condition'][$i]);
+        }
+        if ($account === '' && $amount === '' && $condition === '') {
+            continue;
+        }
+
+        $row_number = $i + 1;
+        if (!in_array((int)$account, array_column($accounts, 'account_id'), true)) {
+            $errors[] = "Line {$row_number}: please choose an account.";
+        }
+        if (!in_array($side, ['debit', 'credit'], true)) {
+            $errors[] = "Line {$row_number}: Please select Debit or Credit.";
+        }
+        if ($amount === '') {
+            $errors[] = "Line {$row_number}: The amount description is required.";
+        }
+        if (mb_strlen($amount) > 120) {
+            $errors[] = "Line {$row_number}: The amount description must be 120 characters or fewer.";
+        }
+        if (mb_strlen($condition) > 200) {
+            $errors[] = "Line {$row_number}: The condition must be 200 characters or fewer.";
+        }
+
+        $lines[] = ['account' => $account, 'side' => $side, 'amount' => $amount, 'condition' => $condition];
+    }
+
+    if (count($lines) < 2) {
+        $errors[] = 'Please fill at least 2 lines.';
+    }
+
+    $debits = 0;
+    $credits = 0;
+    foreach ($lines as $line) {
+        if ($line['side'] === 'debit') {
+            $debits++;
+        }
+        if ($line['side'] === 'credit') {
+            $credits++;
+        }
+    }
+    if ($debits === 0 || $credits === 0) {
+        $errors[] = 'Please fill at least 1 debit and 1 credit.';
+    }
 }
 
-$accounts = get_accounts();
 render('admin/create.html.twig', ['categories' => $categories, 'accounts' => $accounts, 'errors' => $errors, 'old' => $old]);
