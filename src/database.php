@@ -148,3 +148,36 @@ function slug_exists($slug) {
     $row = db_one($sql, [$slug]);
     return $row !== null;
 }
+
+/**
+ * Create a new transaction type.
+ * @param array $type
+ * @param array $lines
+ * @return int
+ */
+function create_transaction_type($type, $lines) {
+    $connection = db_connect();
+    mysqli_begin_transaction($connection);
+
+    try {
+        db_run("INSERT INTO transaction_type (title, slug, summary, applies_when, does_not_apply_when, category_id, status, vat_applicable)
+                VALUES(?, ?, ?, ?, ?, ?, ?, ?)",
+                [$type['title'], $type['slug'], $type['summary'], $type['applies_when'] === '' ? null : $type['applies_when'], $type['does_not_apply_when'] === '' ? null : $type['does_not_apply_when'], $type['category_id'], $type['status'], $type['vat_applicable']]);
+        
+        $type_id = mysqli_insert_id($connection);
+
+        $line_order = 1;
+        foreach ($lines as $line) {
+            db_run("INSERT INTO transaction_type_line (transaction_type_id, line_order, account_id, side, amount_description, condition_note)
+                    VALUES(?, ?, ?, ?, ?, ?)",
+                    [$type_id, $line_order, $line['account'], $line['side'], $line['amount'], $line['condition'] === '' ? null : $line['condition']]);
+            $line_order++;
+        }
+
+        mysqli_commit($connection);
+        return $type_id;
+    } catch (Throwable $e) {
+        mysqli_rollback($connection);
+        throw $e;
+    }
+}

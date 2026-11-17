@@ -91,3 +91,46 @@ echo (isset($rows[0]['account_id']) && isset($rows[0]['name'])) ? "PASS the firs
 // AD-34 to AD-35: slug_exists
 echo (slug_exists('credit-sale-with-vat') === true) ? "PASS slug_exists returns true\n" : "FAIL\n";
 echo (slug_exists('no-such-slug-xyz') === false) ? "PASS slug_exists returns false\n" : "FAIL\n";
+
+// AD-43 to AD-45: create_transaction_type
+// Clean up the test data
+db_run("DELETE FROM transaction_type WHERE slug LIKE 'zz-test%'");
+$type = [
+    'title' => 'ZZ Test Entry',
+    'slug' => 'zz-test-entry',
+    'summary' => 'temporary test',
+    'applies_when' => '',
+    'does_not_apply_when' => '',
+    'category_id' => get_categories()[0]['category_id'],
+    'status' => 'reviewed',
+    'vat_applicable' => 0,
+];
+$test_accounts = get_accounts();
+$test_lines = [
+    ['account' => $test_accounts[0]['account_id'], 'side' => 'debit', 'amount' => 'Total', 'condition' => ''],
+    ['account' => $test_accounts[1]['account_id'], 'side' => 'credit', 'amount' => 'Total', 'condition' => ''],
+];
+
+// AD-43: the transaction type is saved
+$new_id = create_transaction_type($type, $test_lines);
+echo ($new_id > 0) ? "PASS create_transaction_type returns a new id\n" : "FAIL\n";
+
+// AD-44: check 2 lines were saved
+$new_lines = get_type_lines($new_id);
+echo (count($new_lines) === 2) ? "PASS both lines were saved\n" : "FAIL\n";
+
+// AD-45: rejects wrong entry
+$bad_type = $type;
+$bad_type['slug'] = 'zz-test-entry-2';
+$bad_lines = $test_lines;
+$bad_lines[1]['account'] = 999999;
+$threw = false;
+try {
+    create_transaction_type($bad_type, $bad_lines);
+} catch (Throwable $e) {
+    $threw = true;
+}
+echo ($threw === true && slug_exists('zz-test-entry-2') === false) ? "PASS create_transaction_type rejects the wrong entry\n" : "FAIL\n";
+
+// Clean up the test data
+db_run("DELETE FROM transaction_type WHERE slug = ?", ['zz-test-entry']);

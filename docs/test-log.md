@@ -128,8 +128,11 @@
 | AD-40 | 9 Input filtering | Open create.php normally | Four blank line rows with Side on Debit, and a heading above each column | PASS | 2026-11-17 |
 | AD-41 | 9 Input filtering | Fill rows 1 and 3 (row 1 Debit and row 3 Credit), leave rows 2 and 4 blank, and submit with the slug `ABC` | Rows 1 and 3 keep account, side, amount and condition. Rows 2 and 4 stay blank | PASS | 2026-11-17 |
 | AD-42 | 9 Input filtering | Put `"><b>x` in a line amount and submit with an error (the slug `ABC`) | It shows as plain text in the amount box and the layout does not break | PASS | 2026-11-17 |
+| AD-43 | 9 Save | create_transaction_type() with a valid reviewed entry and two lines | Returns a new id greater than 0 | PASS | 2026-11-17 |
+| AD-44 | 9 Save | get_type_lines() for the new entry | Returns 2 lines | PASS | 2026-11-17 |
+| AD-45 | 9 Save | create_transaction_type() with a second line whose account id is 999999 | An error is thrown and the whole entry is rolled back: slug_exists('zz-test-entry-2') is false | PASS | 2026-11-17 |
 
 Note:
 - Prefixes: DB = database, TW = Twig layout, RP = read pages, AU = authentication, SC = security, AD = admin.
-- Tests run by `tests/database_test.php`: DB-06, DB-08 to DB-20, RP-02 to RP-05, RP-10 to RP-15, AU-01 to AU-02, AD-01 to AD-02, AD-06 to AD-07, AD-34 to AD-35.
+- Tests run by `tests/database_test.php`: DB-06, DB-08 to DB-20, RP-02 to RP-05, RP-10 to RP-15, AU-01 to AU-02, AD-01 to AD-02, AD-06 to AD-07, AD-34 to AD-35, AD-43 to AD-45.
 - All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-06 to RP-09, RP-16 to RP-22, AU-03 to AU-30 (AU-09 is superseded), SC-01 to SC-05, AD-03 to AD-05, AD-08 to AD-33, AD-36 to AD-42) were run manually, in phpMyAdmin or in the browser.
