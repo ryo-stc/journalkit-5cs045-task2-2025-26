@@ -4,6 +4,17 @@
 
 {% block content %}
     <h2>Add a transaction type</h2>
+
+    {% if errors %}
+        <div class="alert alert-danger" role="alert">
+            <ul class="mb-0">
+                {% for error in errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
     <form method="post" action="create.php">
         <label for="title" class="form-label">Title:</label>
         <input type="text" class="form-control mb-3" id="title" name="title" required placeholder="For example, Credit sale with VAT (GST)">

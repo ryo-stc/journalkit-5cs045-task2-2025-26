@@ -97,8 +97,12 @@
 | AD-09 | 8 Create form | Open create.php and look at the Journal lines section | Four rows appear above the Submit button, each with Account, Side, Amount and Condition fields | PASS | 2026-11-15 |
 | AD-10 | 8 Create form | Open an Account dropdown | "-- none --" as default and the 24 accounts alphabetically in dropdown | PASS | 2026-11-15 |
 | AD-11 | 8 Create form | Inspect an account option in DevTools | The option value is the account id (for example, value="7"), not the account name | PASS | 2026-11-15 |
+| AD-12 | 9 Input filtering | Submit the create form with the title as only spaces and a valid slug (`credit-sale`) | "Title is required." is shown in a red box. The browser accepts spaces. So, the server catches it | PASS | 2026-11-17 |
+| AD-13 | 9 Input filtering | Submit with a title and the slug `ABC` | The slug message is shown (lowercase letters, numbers and hyphens only) | PASS | 2026-11-17 |
+| AD-14 | 9 Input filtering | Submit with a title and the slug `credit-sale-test` | The page reloads with no red box. Nothing is saved yet | PASS | 2026-11-17 |
+| AD-15 | 9 Input filtering | Open create.php normally, without submitting | No red box is shown | PASS | 2026-11-17 |
 
 Note:
 - Prefixes: DB = database, TW = Twig layout, RP = read pages, AU = authentication, SC = security, AD = admin.
-- Tests run by `tests/database_test.php`: DB-06, DB-08 to DB-20, RP-02 to RP-05, RP-10 to RP-15, AU-01 to AU-02, AD-06 to AD-07.
-- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-16 to RP-22, AU-03 to AU-30, SC-01 to SC-05, AD-01 to AD-05, AD-11) were run manually, in phpMyAdmin or in the browser.
+- Tests run by `tests/database_test.php`: DB-06, DB-08 to DB-20, RP-02 to RP-05, RP-10 to RP-15, AU-01 to AU-02, AD-01 to AD-02, AD-06 to AD-07.
+- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-06 to RP-09, RP-16 to RP-22, AU-03 to AU-30 (AU-09 is superseded), SC-01 to SC-05, AD-03 to AD-05, AD-08 to AD-15) were run manually, in phpMyAdmin or in the browser.
