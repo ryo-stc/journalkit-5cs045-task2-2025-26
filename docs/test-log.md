@@ -101,8 +101,12 @@
 | AD-13 | 9 Input filtering | Submit with a title and the slug `ABC` | The slug message is shown (lowercase letters, numbers and hyphens only) | PASS | 2026-11-17 |
 | AD-14 | 9 Input filtering | Submit with a title and the slug `credit-sale-test` | The page reloads with no red box. Nothing is saved yet | PASS | 2026-11-17 |
 | AD-15 | 9 Input filtering | Open create.php normally, without submitting | No red box is shown | PASS | 2026-11-17 |
+| AD-16 | 9 Input filtering | In DevTools, change a Category option's value to `999`, select it and submit with a valid title and slug | "Please choose a category from the list." is shown (checked in the Network tab: category_id 999 was sent) | PASS | 2026-11-17 |
+| AD-17 | 9 Input filtering | In DevTools, change a Status option's value to `hacked`, select it and submit with a valid title and slug | "Please select a status." is shown | PASS | 2026-11-17 |
+| AD-18 | 9 Input filtering | Submit a valid title, slug, category and status with the VAT box ticked | No red box | PASS | 2026-11-17 |
+| AD-19 | 9 Input filtering | Submit the same with the VAT box unticked | No red box (an unticked box is a valid answer) | PASS | 2026-11-17 |
 
 Note:
 - Prefixes: DB = database, TW = Twig layout, RP = read pages, AU = authentication, SC = security, AD = admin.
 - Tests run by `tests/database_test.php`: DB-06, DB-08 to DB-20, RP-02 to RP-05, RP-10 to RP-15, AU-01 to AU-02, AD-01 to AD-02, AD-06 to AD-07.
-- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-06 to RP-09, RP-16 to RP-22, AU-03 to AU-30 (AU-09 is superseded), SC-01 to SC-05, AD-03 to AD-05, AD-08 to AD-15) were run manually, in phpMyAdmin or in the browser.
+- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-06 to RP-09, RP-16 to RP-22, AU-03 to AU-30 (AU-09 is superseded), SC-01 to SC-05, AD-03 to AD-05, AD-08 to AD-19) were run manually, in phpMyAdmin or in the browser.

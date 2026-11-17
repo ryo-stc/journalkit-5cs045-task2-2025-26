@@ -38,8 +38,10 @@
             {% endfor %}
         </select>
 
-        <label for="vat_applicable" class="form-label">VAT (GST) applies:</label>
-        <input type="checkbox" id="vat_applicable" name="vat_applicable" value="1">
+        <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" id="vat_applicable" name="vat_applicable" value="1">
+            <label class="form-check-label" for="vat_applicable" class="form-label">VAT (GST) applies</label>
+        </div>
 
         <label for="status" class="form-label">Status:</label>
         <select id="status" class="form-select mb-3" name="status">
