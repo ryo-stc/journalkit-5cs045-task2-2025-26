@@ -6,6 +6,8 @@ $errors = [];
 
 $categories = get_categories();
 
+$old = ['title' => '', 'slug' => '', 'category_id' => '', 'status' => 'draft', 'vat_applicable' => 0];
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $title = '';
     if (isset($_POST['title']) && is_string($_POST['title'])) {
@@ -29,6 +31,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $vat_applicable = isset($_POST['vat_applicable']) ? 1 : 0;
 
+    $old = ['title' => $title, 'slug' => $slug, 'category_id' => $category_id, 'status' => $status, 'vat_applicable' => $vat_applicable];
+
     if (!in_array((int)$category_id, array_column($categories, 'category_id'), true)) {
         $errors[] = 'Please choose a category from the list.';
     }
@@ -46,4 +50,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $accounts = get_accounts();
-render('admin/create.html.twig', ['categories' => $categories, 'accounts' => $accounts, 'errors' => $errors]);
+render('admin/create.html.twig', ['categories' => $categories, 'accounts' => $accounts, 'errors' => $errors, 'old' => $old]);

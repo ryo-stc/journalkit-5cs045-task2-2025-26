@@ -17,10 +17,10 @@
 
     <form method="post" action="create.php">
         <label for="title" class="form-label">Title:</label>
-        <input type="text" class="form-control mb-3" id="title" name="title" required placeholder="For example, Credit sale with VAT (GST)">
+        <input type="text" class="form-control mb-3" id="title" name="title" value="{{ old.title }}" required placeholder="For example, Credit sale with VAT (GST)">
         
         <label for="slug" class="form-label">Slug:</label>
-        <input type="text" class="form-control mb-3" id="slug" name="slug" required placeholder="For example, credit-sale-with-vat (lowercase letters, numbers and hyphens only)">
+        <input type="text" class="form-control mb-3" id="slug" name="slug" value="{{ old.slug }}" required placeholder="For example, credit-sale-with-vat (lowercase letters, numbers and hyphens only)">
 
         <label for="summary" class="form-label">Summary:</label>
         <textarea id="summary" class="form-control mb-3" name="summary" rows="4" placeholder="For example, Record a sale where the customer pays later"></textarea>
@@ -34,19 +34,19 @@
         <label for="category_id" class="form-label">Category:</label>
         <select id="category_id" class="form-select mb-3" name="category_id">
             {% for category in categories %}
-                <option value="{{ category.category_id }}">{{ category.name }}</option>
+                <option value="{{ category.category_id }}" {% if category.category_id == old.category_id %}selected{% endif %}>{{ category.name }}</option>
             {% endfor %}
         </select>
 
         <div class="form-check mb-3">
-            <input class="form-check-input" type="checkbox" id="vat_applicable" name="vat_applicable" value="1">
-            <label class="form-check-label" for="vat_applicable" class="form-label">VAT (GST) applies</label>
+            <input class="form-check-input" type="checkbox" id="vat_applicable" name="vat_applicable" value="1" {% if old.vat_applicable %}checked{% endif %}>
+            <label class="form-check-label" for="vat_applicable">VAT (GST) applies</label>
         </div>
 
         <label for="status" class="form-label">Status:</label>
         <select id="status" class="form-select mb-3" name="status">
-            <option value="draft">Draft</option>
-            <option value="reviewed">Reviewed</option>
+            <option value="draft" {% if old.status == 'draft' %}selected{% endif %}>Draft</option>
+            <option value="reviewed" {% if old.status == 'reviewed' %}selected{% endif %}>Reviewed</option>
         </select>
 
         <h3>Journal lines</h3>

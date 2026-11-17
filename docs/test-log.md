@@ -105,8 +105,11 @@
 | AD-17 | 9 Input filtering | In DevTools, change a Status option's value to `hacked`, select it and submit with a valid title and slug | "Please select a status." is shown | PASS | 2026-11-17 |
 | AD-18 | 9 Input filtering | Submit a valid title, slug, category and status with the VAT box ticked | No red box | PASS | 2026-11-17 |
 | AD-19 | 9 Input filtering | Submit the same with the VAT box unticked | No red box (an unticked box is a valid answer) | PASS | 2026-11-17 |
+| AD-20 | 9 Input filtering | Open create.php normally | The form is empty, Status is Draft and the VAT box is unticked | PASS | 2026-11-17 |
+| AD-21 | 9 Input filtering | Enter title `Test` and slug `ABC`, pick a different category, set Status to Reviewed, tick VAT, and submit | The slug message is shown, and the title, slug, category, status and VAT values are still in the form | PASS | 2026-11-17 |
+| AD-22 | 9 Input filtering | Enter the title `"><b>x` and the slug `ABC`, and submit | The slug message is shown. The title box contains `"><b>x` as plain text. The layout does not break (the value is escaped) | PASS | 2026-11-17 |
 
 Note:
 - Prefixes: DB = database, TW = Twig layout, RP = read pages, AU = authentication, SC = security, AD = admin.
 - Tests run by `tests/database_test.php`: DB-06, DB-08 to DB-20, RP-02 to RP-05, RP-10 to RP-15, AU-01 to AU-02, AD-01 to AD-02, AD-06 to AD-07.
-- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-06 to RP-09, RP-16 to RP-22, AU-03 to AU-30 (AU-09 is superseded), SC-01 to SC-05, AD-03 to AD-05, AD-08 to AD-19) were run manually, in phpMyAdmin or in the browser.
+- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-06 to RP-09, RP-16 to RP-22, AU-03 to AU-30 (AU-09 is superseded), SC-01 to SC-05, AD-03 to AD-05, AD-08 to AD-22) were run manually, in phpMyAdmin or in the browser.
