@@ -137,3 +137,14 @@ function get_accounts() {
     $sql = "SELECT account_id, name FROM account ORDER BY name";
     return db_all($sql);
 }
+
+/**
+ * Check if a slug is already used by any transaction type (draft or reviewed).
+ * @param string $slug
+ * @return bool
+ */
+function slug_exists($slug) {
+    $sql = "SELECT slug FROM transaction_type WHERE slug = ?";
+    $row = db_one($sql, [$slug]);
+    return $row !== null;
+}

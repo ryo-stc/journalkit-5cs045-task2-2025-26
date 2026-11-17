@@ -87,3 +87,7 @@ echo (isset($rows[0]['category_id']) && isset($rows[0]['name'])) ? "PASS the fir
 echo (count(get_accounts()) === 24) ? "PASS get_accounts returns 24 rows\n" : "FAIL\n";
 $rows = get_accounts();
 echo (isset($rows[0]['account_id']) && isset($rows[0]['name'])) ? "PASS the first row has the keys account_id and name\n" : "FAIL\n";
+
+// AD-34 to AD-35: slug_exists
+echo (slug_exists('credit-sale-with-vat') === true) ? "PASS slug_exists returns true\n" : "FAIL\n";
+echo (slug_exists('no-such-slug-xyz') === false) ? "PASS slug_exists returns false\n" : "FAIL\n";

@@ -8,6 +8,7 @@ $categories = get_categories();
 $accounts = get_accounts();
 
 $old = ['title' => '', 'slug' => '', 'summary' => '', 'applies_when' => '', 'does_not_apply_when' => '', 'category_id' => '', 'status' => 'draft', 'vat_applicable' => 0];
+$old_lines = array_fill(0, 4, ['account' => '', 'side' => 'debit', 'amount' => '', 'condition' => '']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $title = '';
@@ -62,6 +63,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     if (!preg_match('/^[a-z0-9-]{1,80}$/', $slug)) {
         $errors[] = 'Slug must use lowercase letters, numbers and hyphens only (1 to 80 characters).';
+    } elseif (slug_exists($slug)) {
+        $errors[] = 'This slug is already used. Please choose another.';
     }
 
     if (mb_strlen($title) > 150) {
@@ -81,6 +84,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     $lines = [];
+    $old_lines = [];
     for ($i = 0; $i < 4; $i++) {
         $account = '';
         if (isset($_POST['line_account'][$i]) && is_string($_POST['line_account'][$i])) {
@@ -98,6 +102,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (isset($_POST['line_condition'][$i]) && is_string($_POST['line_condition'][$i])) {
             $condition = trim($_POST['line_condition'][$i]);
         }
+        $old_lines[] = ['account' => $account, 'side' => $side, 'amount' => $amount, 'condition' => $condition];
         if ($account === '' && $amount === '' && $condition === '') {
             continue;
         }
@@ -141,4 +146,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-render('admin/create.html.twig', ['categories' => $categories, 'accounts' => $accounts, 'errors' => $errors, 'old' => $old]);
+render('admin/create.html.twig', ['categories' => $categories, 'accounts' => $accounts, 'errors' => $errors, 'old' => $old, 'old_lines' => $old_lines]);

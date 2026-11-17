@@ -119,8 +119,17 @@
 | AD-31 | 9 Input filtering | Fill two rows, both Credit, with accounts and amounts | The same debit and credit message is shown | PASS | 2026-11-17 |
 | AD-32 | 9 Input filtering | Fill two rows, one Debit and one Credit, with accounts and amounts | No line message, and no debit and credit message | PASS | 2026-11-17 |
 | AD-33 | 9 Input filtering | Fill three rows (two Debit and one Credit) with accounts and amounts | No error message | PASS | 2026-11-17 |
+| AD-34 | 9 Input filtering | slug_exists('credit-sale-with-vat') | Returns true | PASS | 2026-11-17 |
+| AD-35 | 9 Input filtering | slug_exists('no-such-slug-xyz') | Returns false | PASS | 2026-11-17 |
+| AD-36 | 9 Input filtering | Submit with the slug `credit-sale-with-vat` (an existing reviewed entry) and valid data for other fields | "This slug is already used. Please choose another." is shown | PASS | 2026-11-17 |
+| AD-37 | 9 Input filtering | Submit with the slug `draft-example` (an existing draft entry) and valid data for other fields | The same "already used" message is shown | PASS | 2026-11-17 |
+| AD-38 | 9 Input filtering | Submit with the slug `credit-sale-test` and valid data for other fields | No slug message | PASS | 2026-11-17 |
+| AD-39 | 9 Input filtering | Submit with the slug `ABC` | Only the format message is shown, not the "already used" one | PASS | 2026-11-17 |
+| AD-40 | 9 Input filtering | Open create.php normally | Four blank line rows with Side on Debit, and a heading above each column | PASS | 2026-11-17 |
+| AD-41 | 9 Input filtering | Fill rows 1 and 3 (row 1 Debit and row 3 Credit), leave rows 2 and 4 blank, and submit with the slug `ABC` | Rows 1 and 3 keep account, side, amount and condition. Rows 2 and 4 stay blank | PASS | 2026-11-17 |
+| AD-42 | 9 Input filtering | Put `"><b>x` in a line amount and submit with an error (the slug `ABC`) | It shows as plain text in the amount box and the layout does not break | PASS | 2026-11-17 |
 
 Note:
 - Prefixes: DB = database, TW = Twig layout, RP = read pages, AU = authentication, SC = security, AD = admin.
-- Tests run by `tests/database_test.php`: DB-06, DB-08 to DB-20, RP-02 to RP-05, RP-10 to RP-15, AU-01 to AU-02, AD-01 to AD-02, AD-06 to AD-07.
-- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-06 to RP-09, RP-16 to RP-22, AU-03 to AU-30 (AU-09 is superseded), SC-01 to SC-05, AD-03 to AD-05, AD-08 to AD-33) were run manually, in phpMyAdmin or in the browser.
+- Tests run by `tests/database_test.php`: DB-06, DB-08 to DB-20, RP-02 to RP-05, RP-10 to RP-15, AU-01 to AU-02, AD-01 to AD-02, AD-06 to AD-07, AD-34 to AD-35.
+- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-06 to RP-09, RP-16 to RP-22, AU-03 to AU-30 (AU-09 is superseded), SC-01 to SC-05, AD-03 to AD-05, AD-08 to AD-33, AD-36 to AD-42) were run manually, in phpMyAdmin or in the browser.
