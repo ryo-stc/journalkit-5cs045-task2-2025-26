@@ -144,6 +144,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($debits === 0 || $credits === 0) {
         $errors[] = 'Please fill at least 1 debit and 1 credit.';
     }
+
+    if (count($errors) === 0) {
+        $new_id = create_transaction_type([
+            'title' => $title,
+            'slug' => $slug,
+            'summary' => $summary,
+            'applies_when' => $applies_when,
+            'does_not_apply_when' => $does_not_apply_when,
+            'category_id' => $category_id,
+            'status' => $status,
+            'vat_applicable' => $vat_applicable,
+        ], $lines);
+        header('Location: ' . $config['base_path'] . '/index.php');
+        exit;
+    }
 }
 
 render('admin/create.html.twig', ['categories' => $categories, 'accounts' => $accounts, 'errors' => $errors, 'old' => $old, 'old_lines' => $old_lines]);

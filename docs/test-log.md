@@ -131,8 +131,13 @@
 | AD-43 | 9 Save | create_transaction_type() with a valid reviewed entry and two lines | Returns a new id greater than 0 | PASS | 2026-11-17 |
 | AD-44 | 9 Save | get_type_lines() for the new entry | Returns 2 lines | PASS | 2026-11-17 |
 | AD-45 | 9 Save | create_transaction_type() with a second line whose account id is 999999 | An error is thrown and the whole entry is rolled back: slug_exists('zz-test-entry-2') is false | PASS | 2026-11-17 |
+| AD-46 | 9 Save | Fill the form fully (a new slug, Status Reviewed, two lines: one debit, one credit) and submit | Redirected to the home page. The new entry appears in the list | PASS | 2026-11-18 |
+| AD-47 | 9 Save | Open the new entry's detail page | Shows its text and its two lines in the right order | PASS | 2026-11-18 |
+| AD-48 | 9 Save | Submit the same form again with the same slug | Stays on the form with "This slug is already used. Please choose another." No second entry is created | PASS | 2026-11-18 |
+| AD-49 | 9 Save | Create an entry with Status Draft and a different slug | Redirected to the home page. The draft does not appear in the list | PASS | 2026-11-18 |
+| AD-50 | 9 Save | In phpMyAdmin, run SELECT slug, status FROM transaction_type | Both new rows are there, one reviewed and one draft | PASS | 2026-11-18 |
 
 Note:
 - Prefixes: DB = database, TW = Twig layout, RP = read pages, AU = authentication, SC = security, AD = admin.
-- Tests run by `tests/database_test.php`: DB-06, DB-08 to DB-20, RP-02 to RP-05, RP-10 to RP-15, AU-01 to AU-02, AD-01 to AD-02, AD-06 to AD-07, AD-34 to AD-35, AD-43 to AD-45.
+- Tests run by `tests/database_test.php`: DB-06, DB-08 to DB-20, RP-02 to RP-05, RP-10 to RP-15, AU-01 to AU-02, AD-01 to AD-02, AD-06 to AD-07, AD-34 to AD-35, AD-43 to AD-50.
 - All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-06 to RP-09, RP-16 to RP-22, AU-03 to AU-30 (AU-09 is superseded), SC-01 to SC-05, AD-03 to AD-05, AD-08 to AD-33, AD-36 to AD-42) were run manually, in phpMyAdmin or in the browser.
