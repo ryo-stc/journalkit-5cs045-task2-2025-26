@@ -153,8 +153,14 @@
 | SR-15 | 13 Ajax search | Open `search.php?q=zzzz&ajax=1` | Only "No matching transaction types." is shown | PASS | 2026-11-19 |
 | SR-16 | 13 Ajax search | Open `search.php?q=credit` (no `ajax`) | The normal full page shows, with layout, form and results | PASS | 2026-11-19 |
 | SR-17 | 13 Ajax search | Open `search.php?ajax[]=1` | No error, and the normal full page shows (an array is not accepted as `ajax=1`) | PASS | 2026-11-19 |
+| SR-18 | 13 Ajax search | Open Search and type `zzzz` slowly | The table changes to "No matching transaction types." without a page reload, and the address stays `search.php` | PASS | 2026-11-19 |
+| SR-19 | 13 Ajax search | Network tab, Fetch/XHR filter, type a letter in Keyword | A new request named like `search.php?q=c&category_id=&vat=&ajax=1` appears for each key. Its Response is only the table HTML | PASS | 2026-11-19 |
+| SR-20 | 13 Ajax search | Clear the Keyword box after typing `zzzz` | The full list returns | PASS | 2026-11-19 |
+| SR-21 | 13 Ajax search | Change the Category or VAT dropdown | The table updates at once without clicking Search button | PASS | 2026-11-19 |
+| SR-22 | 13 Ajax search | Check the Console while typing | No errors, and no Content Security Policy errors | PASS | 2026-11-19 |
+| SR-23 | 13 Ajax search | Click the Search button | The normal full page shows (the form still works as it did before the JavaScript was added) | PASS | 2026-11-19 |
 
 Note:
 - Prefixes: DB = database, TW = Twig layout, RP = read pages, AU = authentication, SC = security, AD = admin, SR = search.
 - Tests run by `tests/database_test.php`: DB-06, DB-08 to DB-20, RP-02 to RP-05, RP-10 to RP-15, AU-01 to AU-02, AD-01 to AD-02, AD-06 to AD-07, AD-34 to AD-35, AD-43 to AD-45, SR-04 to SR-06.
-- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-06 to RP-09, RP-16 to RP-22, AU-03 to AU-30 (AU-09 is superseded), SC-01 to SC-05, AD-03 to AD-05, AD-08 to AD-33, AD-36 to AD-42, AD-46 to AD-50, SR-01 to SR-03, SR-07 to SR-17) were run manually, in phpMyAdmin or in the browser.
+- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-06 to RP-09, RP-16 to RP-22, AU-03 to AU-30 (AU-09 is superseded), SC-01 to SC-05, AD-03 to AD-05, AD-08 to AD-33, AD-36 to AD-42, AD-46 to AD-50, SR-01 to SR-03, SR-07 to SR-23) were run manually, in phpMyAdmin or in the browser.
