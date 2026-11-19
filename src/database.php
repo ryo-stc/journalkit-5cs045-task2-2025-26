@@ -218,3 +218,15 @@ function search_transaction_types($keyword, $category_id, $vat) {
 
     return db_all($sql, $params);
 }
+
+/**
+ * Gets all transaction types, sorted by title.
+ * @return array
+ */
+function get_all_types() {
+    $sql = "SELECT tt.transaction_type_id, tt.slug, tt.title, tt.status, c.name AS category_name
+            FROM transaction_type tt
+            JOIN category c ON c.category_id = tt.category_id
+            ORDER BY tt.title";
+    return db_all($sql);
+}

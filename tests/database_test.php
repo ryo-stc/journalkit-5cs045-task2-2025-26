@@ -142,3 +142,8 @@ $none = search_transaction_types('zzzz-no-match', null, null);
 echo (count($none) === 0) ? "PASS 0 rows\n" : "FAIL\n";
 $injection = search_transaction_types("' OR '1'='1", null, null);
 echo (count($injection) === 0) ? "PASS SQL injection string returns 0 rows\n" : "FAIL\n";
+
+// AD-51 to AD-52: get_all_types
+echo (count(get_all_types()) > count(get_reviewed_types())) ? "PASS get_all_types includes drafts\n" : "FAIL\n";
+$rows = get_all_types();
+echo (isset($rows[0]['transaction_type_id']) && isset($rows[0]['status'])) ? "PASS the first row has the keys transaction_type_id and status\n" : "FAIL\n";
