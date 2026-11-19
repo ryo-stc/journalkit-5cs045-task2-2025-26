@@ -134,3 +134,11 @@ echo ($threw === true && slug_exists('zz-test-entry-2') === false) ? "PASS creat
 
 // Clean up the test data
 db_run("DELETE FROM transaction_type WHERE slug = ?", ['zz-test-entry']);
+
+// SR-04 to SR-06: search_transaction_types
+$all = search_transaction_types('', null, null);
+echo (count($all) === count(get_reviewed_types())) ? "PASS Same number of rows as get_reviewed_types()\n" : "FAIL\n";
+$none = search_transaction_types('zzzz-no-match', null, null);
+echo (count($none) === 0) ? "PASS 0 rows\n" : "FAIL\n";
+$injection = search_transaction_types("' OR '1'='1", null, null);
+echo (count($injection) === 0) ? "PASS SQL injection string returns 0 rows\n" : "FAIL\n";

@@ -181,3 +181,40 @@ function create_transaction_type($type, $lines) {
         throw $e;
     }
 }
+
+/**
+ * Search reviewed transaction types by keyword, category and VAT (GST), all optional.
+ * An empty keyword or a null category or VAT means any.
+ * 
+ * @param string $keyword
+ * @param int|null $category_id
+ * @param int|null $vat
+ * @return array
+ */
+function search_transaction_types($keyword, $category_id, $vat) {
+    $sql = "SELECT tt.*, c.name AS category_name
+            FROM transaction_type tt
+            JOIN category c ON c.category_id = tt.category_id
+            WHERE tt.status = 'reviewed'";
+    $params = [];
+
+    if ($keyword !== '') {
+        $sql .= " AND (tt.title LIKE ? OR tt.summary LIKE ?)";
+        $params[] = '%' . $keyword . '%';
+        $params[] = '%' . $keyword . '%';
+    }
+
+    if ($category_id !== null) {
+        $sql .= " AND tt.category_id = ?";
+        $params[] = $category_id;
+    }
+
+    if ($vat !== null) {
+        $sql .= " AND tt.vat_applicable = ?";
+        $params[] = $vat;
+    }
+
+    $sql .= " ORDER BY tt.title";
+
+    return db_all($sql, $params);
+}

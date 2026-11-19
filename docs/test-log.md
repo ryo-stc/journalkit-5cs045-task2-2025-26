@@ -139,8 +139,11 @@
 | SR-01 | 10 Search form | Open Search from the nav in index.php | Form shows with Keyword, Category and VAT (GST) fields and a Search button | PASS | 2026-11-19 |
 | SR-02 | 10 Search form | Open the Category dropdown and the VAT dropdown | Category: "Any category" first, then the 8 categories alphabetically. VAT: Any, Yes, No | PASS | 2026-11-19 |
 | SR-03 | 10 Search form | Enter `credit`, pick a category, VAT Yes, press Search | URL contains `search.php?q=credit&category_id=8&vat=1` | PASS | 2026-11-19 |
+| SR-04 | 11 Search function | search_transaction_types('', null, null) | Same number of rows as get_reviewed_types() | PASS | 2026-11-19 |
+| SR-05 | 11 Search function | search_transaction_types('zzzz-no-match', null, null) | 0 rows | PASS | 2026-11-19 |
+| SR-06 | 11 Search function | search_transaction_types with the injection string `' OR '1'='1` as the keyword | 0 rows (the string is treated as plain text, not as SQL) | PASS | 2026-11-19 |
 
 Note:
 - Prefixes: DB = database, TW = Twig layout, RP = read pages, AU = authentication, SC = security, AD = admin, SR = search.
-- Tests run by `tests/database_test.php`: DB-06, DB-08 to DB-20, RP-02 to RP-05, RP-10 to RP-15, AU-01 to AU-02, AD-01 to AD-02, AD-06 to AD-07, AD-34 to AD-35, AD-43 to AD-45.
+- Tests run by `tests/database_test.php`: DB-06, DB-08 to DB-20, RP-02 to RP-05, RP-10 to RP-15, AU-01 to AU-02, AD-01 to AD-02, AD-06 to AD-07, AD-34 to AD-35, AD-43 to AD-45, SR-04 to SR-06.
 - All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-06 to RP-09, RP-16 to RP-22, AU-03 to AU-30 (AU-09 is superseded), SC-01 to SC-05, AD-03 to AD-05, AD-08 to AD-33, AD-36 to AD-42, AD-46 to AD-50, SR-01 to SR-03) were run manually, in phpMyAdmin or in the browser.
