@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Search a transaction type{% endblock %}
+
+{% block content %}
+    <h2>Search</h2>
+    <form method="get" action="search.php">
+        <label class="form-label">Keyword</label>
+        <input type="text" id="q" class="form-control mb-3" name="q">
+        
+        <label class="form-label" for="category_id">Category</label>
+        <select id="category_id" class="form-select mb-3" name="category_id">
+            <option value="">Any category</option>
+            {% for category in categories  %}
+                <option value="{{ category.category_id }}">{{ category.name }}</option>
+            {% endfor %}
+        </select>
+        
+        <label class="form-label">VAT (GST)</label>
+        <select id="vat" class="form-select mb-3" name="vat">
+            <option value="">Any</option>
+            <option value="1">Yes</option>
+            <option value="0">No</option>
+        </select>
+        
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+{% endblock %}
