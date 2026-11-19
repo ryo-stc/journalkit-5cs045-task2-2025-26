@@ -25,4 +25,30 @@
         
         <button type="submit" class="btn btn-primary">Search</button>
     </form>
+
+    <h2>Search results</h2>
+    {%  if results %}
+        <table class="table">
+            <thead>
+                <tr> 
+                    <th>Title</th> 
+                    <th>Category</th> 
+                    <th>VAT (GST)</th> 
+                    <th>Summary</th> 
+                </tr>
+            </thead>
+            <tbody>
+                {% for result in results %}
+                    <tr>
+                        <td><a href="{{ base_path }}/type.php?slug={{ result.slug | url_encode }}">{{ result.title }}</a></td>
+                        <td>{{ result.category_name }}</td>
+                        <td>{{ result.vat_applicable ? 'Yes' : 'No' }}</td>
+                        <td>{{ result.summary }}</td>
+                    </tr>
+                {%  endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No matching transaction types.</p>
+    {% endif %}
 {% endblock %}

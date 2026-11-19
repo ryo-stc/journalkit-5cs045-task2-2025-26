@@ -142,8 +142,14 @@
 | SR-04 | 11 Search function | search_transaction_types('', null, null) | Same number of rows as get_reviewed_types() | PASS | 2026-11-19 |
 | SR-05 | 11 Search function | search_transaction_types('zzzz-no-match', null, null) | 0 rows | PASS | 2026-11-19 |
 | SR-06 | 11 Search function | search_transaction_types with the injection string `' OR '1'='1` as the keyword | 0 rows (the string is treated as plain text, not as SQL) | PASS | 2026-11-19 |
+| SR-07 | 12 Search page | Open Search from the nav with nothing typed | All reviewed entries are listed in a table. Drafts are not shown | PASS | 2026-11-19 |
+| SR-08 | 12 Search page | Search for `credit` | The credit sale entry is shown | PASS | 2026-11-19 |
+| SR-09 | 12 Search page | Search for `zzzz` | "No matching transaction types." is shown, with no table | PASS | 2026-11-19 |
+| SR-10 | 12 Search page | Pick the category Sales and receivables with VAT Yes, and change VAT to No | VAT Yes shows the credit sale entry. VAT No shows the "No matching" message | PASS | 2026-11-19 |
+| SR-11 | 12 Search page | Type `search.php?category_id=999&vat=hacked` in the address bar | No error. The full list is shown (the invalid values are ignored) | PASS | 2026-11-19 |
+| SR-12 | 12 Search page | Type `search.php?q[]=x` in the address bar | No error. The full list is shown (an array instead of text is ignored) | PASS | 2026-11-19 |
 
 Note:
 - Prefixes: DB = database, TW = Twig layout, RP = read pages, AU = authentication, SC = security, AD = admin, SR = search.
 - Tests run by `tests/database_test.php`: DB-06, DB-08 to DB-20, RP-02 to RP-05, RP-10 to RP-15, AU-01 to AU-02, AD-01 to AD-02, AD-06 to AD-07, AD-34 to AD-35, AD-43 to AD-45, SR-04 to SR-06.
-- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-06 to RP-09, RP-16 to RP-22, AU-03 to AU-30 (AU-09 is superseded), SC-01 to SC-05, AD-03 to AD-05, AD-08 to AD-33, AD-36 to AD-42, AD-46 to AD-50, SR-01 to SR-03) were run manually, in phpMyAdmin or in the browser.
+- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-06 to RP-09, RP-16 to RP-22, AU-03 to AU-30 (AU-09 is superseded), SC-01 to SC-05, AD-03 to AD-05, AD-08 to AD-33, AD-36 to AD-42, AD-46 to AD-50, SR-01 to SR-03, SR-07 to SR-12) were run manually, in phpMyAdmin or in the browser.
