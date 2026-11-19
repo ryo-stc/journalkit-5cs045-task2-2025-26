@@ -149,8 +149,12 @@
 | SR-11 | 12 Search page | Type `search.php?category_id=999&vat=hacked` in the address bar | No error. The full list is shown (the invalid values are ignored) | PASS | 2026-11-19 |
 | SR-12 | 12 Search page | Type `search.php?q[]=x` in the address bar | No error. The full list is shown (an array instead of text is ignored) | PASS | 2026-11-19 |
 | SR-13 | 13 Ajax search | Move the results table into `partials/search_results.html.twig`, and repeat the checks: all entries, search `credit`, search `zzzz` | The page looks and behaves the same as before (SR-07 to SR-09) | PASS | 2026-11-19 |
+| SR-14 | 13 Ajax search | Open `search.php?q=credit&ajax=1` | Only the results table is shown (no nav, form or heading, and no styling because there is no layout). The credit sale entry is shown | PASS | 2026-11-19 |
+| SR-15 | 13 Ajax search | Open `search.php?q=zzzz&ajax=1` | Only "No matching transaction types." is shown | PASS | 2026-11-19 |
+| SR-16 | 13 Ajax search | Open `search.php?q=credit` (no `ajax`) | The normal full page shows, with layout, form and results | PASS | 2026-11-19 |
+| SR-17 | 13 Ajax search | Open `search.php?ajax[]=1` | No error, and the normal full page shows (an array is not accepted as `ajax=1`) | PASS | 2026-11-19 |
 
 Note:
 - Prefixes: DB = database, TW = Twig layout, RP = read pages, AU = authentication, SC = security, AD = admin, SR = search.
 - Tests run by `tests/database_test.php`: DB-06, DB-08 to DB-20, RP-02 to RP-05, RP-10 to RP-15, AU-01 to AU-02, AD-01 to AD-02, AD-06 to AD-07, AD-34 to AD-35, AD-43 to AD-45, SR-04 to SR-06.
-- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-06 to RP-09, RP-16 to RP-22, AU-03 to AU-30 (AU-09 is superseded), SC-01 to SC-05, AD-03 to AD-05, AD-08 to AD-33, AD-36 to AD-42, AD-46 to AD-50, SR-01 to SR-03, SR-07 to SR-13) were run manually, in phpMyAdmin or in the browser.
+- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-06 to RP-09, RP-16 to RP-22, AU-03 to AU-30 (AU-09 is superseded), SC-01 to SC-05, AD-03 to AD-05, AD-08 to AD-33, AD-36 to AD-42, AD-46 to AD-50, SR-01 to SR-03, SR-07 to SR-17) were run manually, in phpMyAdmin or in the browser.

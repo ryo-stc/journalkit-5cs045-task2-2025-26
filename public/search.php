@@ -22,5 +22,8 @@ if (isset($_GET['vat']) && ($_GET['vat'] === '1' || $_GET['vat'] === '0')) {
 }
 
 $results = search_transaction_types($keyword, $category_id, $vat);
-
+if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
+    render('partials/search_results.html.twig', ['results' => $results]);
+    exit;
+}
 render('search.html.twig', ['categories' => $categories, 'results' => $results]);
