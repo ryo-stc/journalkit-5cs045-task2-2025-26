@@ -1,4 +1,5 @@
 <?php
 require __DIR__ . '/../../src/bootstrap.php';
 require_login();
-render('admin/index.html.twig');
+$types = get_all_types();
+render('admin/index.html.twig', ['types' => $types]);

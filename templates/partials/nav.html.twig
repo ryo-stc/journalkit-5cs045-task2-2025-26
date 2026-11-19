@@ -3,12 +3,11 @@
         <li><a href="{{ base_path }}/index.php">Home</a></li>
         <li><a href="{{ base_path }}/search.php">Search</a></li>
         <li><a href="{{ base_path }}/accounts.php">Accounts</a></li>
-        <li>
-            {% if logged_in %}
-                <a href="{{ base_path }}/logout.php">Logout</a>
-            {% else %}
-                <a href="{{ base_path }}/login.php">Login</a>
-            {% endif %}
-        </li>
+        {% if logged_in %}
+            <li><a href="{{ base_path }}/admin/index.php">Manage entries</a></li>
+            <li><a href="{{ base_path }}/logout.php">Logout</a></li>
+        {% else %}
+            <li><a href="{{ base_path }}/login.php">Login</a></li>
+        {% endif %}
     </ul>
 </nav>

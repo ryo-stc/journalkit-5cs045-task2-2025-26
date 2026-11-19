@@ -161,8 +161,13 @@
 | SR-23 | 13 Ajax search | Click the Search button | The normal full page shows (the form still works as it did before the JavaScript was added) | PASS | 2026-11-19 |
 | AD-51 | 14 Admin list | get_all_types(): compares with get_reviewed_types() | Returns more rows because drafts are included | PASS | 2026-11-19 |
 | AD-52 | 14 Admin list | get_all_types(): checks keys of the first row | The row has the keys transaction_type_id and status | PASS | 2026-11-19 |
+| AD-53 | 14 Admin list | Log out, and open `http://localhost/admin/index.php` | Redirected to the login page | PASS | 2026-11-19 |
+| AD-54 | 14 Admin list | Log in and click Manage entries in the nav | The list page opens. The nav shows Manage entries and Logout | PASS | 2026-11-19 |
+| AD-55 | 14 Admin list | Look at the table on the list page | Shows `Credit sale with VAT (GST)` as reviewed and `Draft example entry` as draft. The draft is visible here but not on the home page | PASS | 2026-11-19 |
+| AD-56 | 14 Admin list | Click "Add a new entry" | The create form opens | PASS | 2026-11-19 |
+| AD-57 | 14 Admin list | Log out and look at the nav | The nav no longer shows Manage entries | PASS | 2026-11-19 |
 
 Note:
 - Prefixes: DB = database, TW = Twig layout, RP = read pages, AU = authentication, SC = security, AD = admin, SR = search.
-- Tests run by `tests/database_test.php`: DB-06, DB-08 to DB-20, RP-02 to RP-05, RP-10 to RP-15, AU-01 to AU-02, AD-01 to AD-02, AD-06 to AD-07, AD-34 to AD-35, AD-43 to AD-45, SR-04 to SR-06, AD-51 to AD-52.
+- Tests run by `tests/database_test.php`: DB-06, DB-08 to DB-20, RP-02 to RP-05, RP-10 to RP-15, AU-01 to AU-02, AD-01 to AD-02, AD-06 to AD-07, AD-34 to AD-35, AD-43 to AD-45, SR-04 to SR-06, AD-51 to AD-57.
 - All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-06 to RP-09, RP-16 to RP-22, AU-03 to AU-30 (AU-09 is superseded), SC-01 to SC-05, AD-03 to AD-05, AD-08 to AD-33, AD-36 to AD-42, AD-46 to AD-50, SR-01 to SR-03, SR-07 to SR-23) were run manually, in phpMyAdmin or in the browser.

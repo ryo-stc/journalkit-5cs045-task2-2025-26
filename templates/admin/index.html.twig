@@ -1,8 +1,29 @@
 {% extends "base.html.twig" %}
 
-{% block title %}Admin{% endblock %}
+{% block title %}Manage entries{% endblock %}
 
 {% block content %}
-    <h2>Admin</h2>
+    <h2>Manage entries</h2>
+    <p><a href="{{ base_path }}/admin/create.php" class="btn btn-primary">Add a new entry</a></p>
+
+    <table class="table">
+        <thread>
+            <tr>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Status</th>
+            </tr>
+        </thread>
+        <tbody>
+            {% for type in types %}
+                <tr>
+                    <td>{{ type.title }}</td>
+                    <td>{{ type.category_name }}</td>
+                    <td>{{ type.status }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
     <p>You are logged in.</p>
 {% endblock %}
