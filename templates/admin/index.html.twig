@@ -22,7 +22,7 @@
                     <td>{{ type.category_name }}</td>
                     <td>{{ type.status }}</td>
                     <td>
-                        <form method="post" action="{{ base_path }}/admin/delete.php">
+                        <form method="post" class="delete-form" data-title="{{ type.title }}" action="{{ base_path }}/admin/delete.php">
                             <input type="hidden" name="transaction_type_id" value="{{ type.transaction_type_id }}">
                             <button type="submit" class="btn btn-sm btn-danger">Delete</button>
                         </form>
@@ -31,6 +31,5 @@
             {% endfor %}
         </tbody>
     </table>
-
-    <p>You are logged in.</p>
+    <script src="{{ base_path }}/js/admin.js"></script>
 {% endblock %}
