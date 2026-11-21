@@ -161,4 +161,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-render('admin/create.html.twig', ['categories' => $categories, 'accounts' => $accounts, 'errors' => $errors, 'old' => $old, 'old_lines' => $old_lines]);
+render('admin/create.html.twig', ['categories' => $categories, 'accounts' => $accounts, 'errors' => $errors, 'old' => $old, 'old_lines' => $old_lines, 'type_id' => null]);
