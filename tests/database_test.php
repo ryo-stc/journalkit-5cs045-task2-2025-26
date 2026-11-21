@@ -161,3 +161,30 @@ $credit_id = get_reviewed_type('credit-sale-with-vat')['transaction_type_id'];
 $found = get_type_by_id($credit_id);
 echo ($found['slug'] === 'credit-sale-with-vat') ? "PASS get_type_by_id finds the entry\n" : "FAIL\n";
 echo (get_type_by_id(999999) === null) ? "PASS an id that does not exist returns null\n" : "FAIL\n";
+
+// AD-74 to AD-77: update_transaction_type
+$type['slug'] = 'zz-test-update';
+$upd_id = create_transaction_type($type, $test_lines);
+$upd_type = $type;
+$upd_type['title'] = 'ZZ Test Updated';
+$upd_lines = $test_lines;
+$upd_lines[] = ['account' => $test_accounts[2]['account_id'], 'side' => 'credit', 'amount' => 'Extra', 'condition' => ''];
+update_transaction_type($upd_id, $upd_type, $upd_lines);
+
+$after = get_type_by_id($upd_id);
+echo ($after['title'] === 'ZZ Test Updated') ? "PASS the title was updated\n" : "FAIL\n";
+echo ($after['slug'] === $type['slug']) ? "PASS the slug did not change\n" : "FAIL\n";
+echo (count(get_type_lines($upd_id)) === 3) ? "PASS the lines were replaced, not added\n" : "FAIL\n";
+
+$bad_upd_lines = $upd_lines;
+$bad_upd_lines[1]['account'] = 999999;
+$threw = false;
+try {
+    update_transaction_type($upd_id, $upd_type, $bad_upd_lines);
+} catch (Throwable $e) {
+    $threw = true;
+}
+echo ($threw === true && count(get_type_lines($upd_id)) === 3) ? "PASS a failed update is rolled back\n" : "FAIL\n";
+
+// Clean up the test data
+db_run("DELETE FROM transaction_type WHERE slug = ?", ['zz-test-update']);

@@ -249,3 +249,35 @@ function get_type_by_id($type_id) {
     $sql = "SELECT * FROM transaction_type WHERE transaction_type_id = ?";
     return db_one($sql, [$type_id]);   
 }
+
+/**
+ * Updates a transaction type
+ * @param $type_id
+ * @param $type
+ * @param $lines
+ */
+function update_transaction_type($type_id, $type, $lines) {
+    $connection = db_connect();
+    mysqli_begin_transaction($connection);
+
+    try {
+        db_run("UPDATE transaction_type
+                SET title = ?, summary = ?, applies_when = ?, does_not_apply_when = ?, category_id = ?, status = ?, vat_applicable = ?
+                WHERE transaction_type_id = ?",
+                [$type['title'], $type['summary'], $type['applies_when'] === '' ? null : $type['applies_when'], $type['does_not_apply_when'] === '' ? null : $type['does_not_apply_when'], $type['category_id'], $type['status'], $type['vat_applicable'], $type_id]);
+        db_run("DELETE FROM transaction_type_line WHERE transaction_type_id = ?", [$type_id]);
+
+        $line_order = 1;
+        foreach ($lines as $line) {
+            db_run("INSERT INTO transaction_type_line (transaction_type_id, line_order, account_id, side, amount_description, condition_note)
+                    VALUES(?, ?, ?, ?, ?, ?)",
+                    [$type_id, $line_order, $line['account'], $line['side'], $line['amount'], $line['condition'] === '' ? null : $line['condition']]);
+            $line_order++;
+        }
+
+        mysqli_commit($connection);
+    } catch (Throwable $e) {
+        mysqli_rollback($connection);
+        throw $e;
+    }
+}
