@@ -16,13 +16,13 @@
     {% endif %}
 
     <form method="post" action="create.php">
-        <label for="title" class="form-label">Title:</label>
+        <label for="title" class="form-label">Title (required):</label>
         <input type="text" class="form-control mb-3" id="title" name="title" value="{{ old.title }}" required placeholder="For example, Credit sale with VAT (GST)">
         
-        <label for="slug" class="form-label">Slug:</label>
+        <label for="slug" class="form-label">Slug (required):</label>
         <input type="text" class="form-control mb-3" id="slug" name="slug" value="{{ old.slug }}" required placeholder="For example, credit-sale-with-vat (lowercase letters, numbers and hyphens only)">
 
-        <label for="summary" class="form-label">Summary:</label>
+        <label for="summary" class="form-label">Summary (required):</label>
         <textarea id="summary" class="form-control mb-3" name="summary" rows="4" placeholder="For example, Record a sale where the customer pays later">{{ old.summary }}</textarea>
 
         <label for="applies_when" class="form-label">Applies when:</label>
