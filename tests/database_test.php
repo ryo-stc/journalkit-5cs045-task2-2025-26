@@ -147,3 +147,11 @@ echo (count($injection) === 0) ? "PASS SQL injection string returns 0 rows\n" : 
 echo (count(get_all_types()) > count(get_reviewed_types())) ? "PASS get_all_types includes drafts\n" : "FAIL\n";
 $rows = get_all_types();
 echo (isset($rows[0]['transaction_type_id']) && isset($rows[0]['status'])) ? "PASS the first row has the keys transaction_type_id and status\n" : "FAIL\n";
+
+// AD-58 to AD-61: delete_transaction_type
+$type['slug'] = 'zz-test-delete';
+$del_id = create_transaction_type($type, $test_lines);
+echo (delete_transaction_type($del_id) === 1) ? "PASS delete returns 1 deleted row\n" : "FAIL\n";
+echo (slug_exists('zz-test-delete') === false) ?  "PASS the entry does not exist\n" : "FAIL\n";
+echo (count(get_type_lines($del_id)) === 0) ?  "PASS the deleted entry's lines are also deleted\n" : "FAIL\n";
+echo (delete_transaction_type($del_id) === 0) ? "PASS deleting the same entry again returns 0 rows\n" : "FAIL\n";

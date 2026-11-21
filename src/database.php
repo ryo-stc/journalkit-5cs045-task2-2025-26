@@ -230,3 +230,12 @@ function get_all_types() {
             ORDER BY tt.title";
     return db_all($sql);
 }
+
+/**
+ * Deletes a transaction type. Its line is removed by ON DELETE CASCADE.
+ * @param int $type_id
+ * @return int The number of deleted rows
+ */
+function delete_transaction_type($type_id) {
+    return db_run("DELETE FROM transaction_type WHERE transaction_type_id = ?", [$type_id]);
+}
