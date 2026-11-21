@@ -182,6 +182,7 @@
 | AD-75 | 16 Update | Read the slug of the edited entry | The slug did not change | PASS | 2026-11-21 |
 | AD-76 | 16 Update | Count the lines of the edited entry (it had 2, the edit gave 3) | 3 lines (the old lines were replaced, not added) | PASS | 2026-11-21 |
 | AD-77 | 16 Update | update_transaction_type() with a line whose account id is 999999 | An error is thrown and the entry is rolled back. So, it still has 3 lines | PASS | 2026-11-21 |
+| AD-78 | 16 Update | get_type_lines() for the credit sale entry: keys of the first line | The line has the key account_id to fill the edit form | PASS | 2026-11-21 |
 
 Note:
 - Prefixes: DB = database, TW = Twig layout, RP = read pages, AU = authentication, SC = security, AD = admin, SR = search.

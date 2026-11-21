@@ -188,3 +188,7 @@ echo ($threw === true && count(get_type_lines($upd_id)) === 3) ? "PASS a failed 
 
 // Clean up the test data
 db_run("DELETE FROM transaction_type WHERE slug = ?", ['zz-test-update']);
+
+// AD-78: get_type_lines also returns the account id
+$credit_lines = get_type_lines($credit_id);
+echo (isset($credit_lines[0]['account_id'])) ? "PASS the first line has an account_id\n" : "FAIL\n";

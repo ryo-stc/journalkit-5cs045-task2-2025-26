@@ -102,7 +102,7 @@ function get_reviewed_type($slug) {
  * @return array
  */
 function get_type_lines($type_id) {
-    $sql = "SELECT l.line_order, a.name AS account_name, l.side, l.amount_description, l.condition_note
+    $sql = "SELECT l.line_order, l.account_id, a.name AS account_name, l.side, l.amount_description, l.condition_note
             FROM transaction_type_line l
             JOIN account a ON a.account_id = l.account_id
             WHERE l.transaction_type_id = ?
