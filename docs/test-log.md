@@ -176,8 +176,10 @@
 | AD-65 | 15 Delete | While logged in, open `http://localhost/admin/delete.php` in the address bar | Back on the list, nothing is deleted (a GET request is ignored) | PASS | 2026-11-21 |
 | AD-66 | 15 Delete | Log out and open `http://localhost/admin/delete.php` | Redirected to the login page | PASS | 2026-11-21 |
 | AD-67 | 8 Create form | Open create.php and check the Title, Slug and Summary labels | Each displays "(required)" | PASS | 2026-11-21 |
+| AD-72 | 16 Update | get_type_by_id() with the id of the credit sale entry | Returns the row, and its slug is credit-sale-with-vat | PASS | 2026-11-21 |
+| AD-73 | 16 Update | get_type_by_id(999999) | Returns null | PASS | 2026-11-21 |
 
 Note:
 - Prefixes: DB = database, TW = Twig layout, RP = read pages, AU = authentication, SC = security, AD = admin, SR = search.
-- Tests run by `tests/database_test.php`: DB-06, DB-08 to DB-20, RP-02 to RP-05, RP-10 to RP-15, AU-01 to AU-02, AD-01 to AD-02, AD-06 to AD-07, AD-34 to AD-35, AD-43 to AD-45, SR-04 to SR-06, AD-51 to AD-61.
+- Tests run by `tests/database_test.php`: DB-06, DB-08 to DB-20, RP-02 to RP-05, RP-10 to RP-15, AU-01 to AU-02, AD-01 to AD-02, AD-06 to AD-07, AD-34 to AD-35, AD-43 to AD-45, SR-04 to SR-06, AD-51 to AD-61, AD-72 to AD-73.
 - All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-06 to RP-09, RP-16 to RP-22, AU-03 to AU-30 (AU-09 is superseded), SC-01 to SC-05, AD-03 to AD-05, AD-08 to AD-33, AD-36 to AD-42, AD-46 to AD-50, SR-01 to SR-03, SR-07 to SR-23, AD-62 to AD-67) were run manually, in phpMyAdmin or in the browser.

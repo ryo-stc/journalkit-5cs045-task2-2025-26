@@ -239,3 +239,13 @@ function get_all_types() {
 function delete_transaction_type($type_id) {
     return db_run("DELETE FROM transaction_type WHERE transaction_type_id = ?", [$type_id]);
 }
+
+/**
+ * Get one transaction type by its id, whatever its status is.
+ * @param int $type_id
+ * @return array|null
+ */
+function get_type_by_id($type_id) {
+    $sql = "SELECT * FROM transaction_type WHERE transaction_type_id = ?";
+    return db_one($sql, [$type_id]);   
+}

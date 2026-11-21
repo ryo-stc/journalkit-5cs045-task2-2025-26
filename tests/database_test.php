@@ -155,3 +155,9 @@ echo (delete_transaction_type($del_id) === 1) ? "PASS delete returns 1 deleted r
 echo (slug_exists('zz-test-delete') === false) ?  "PASS the entry does not exist\n" : "FAIL\n";
 echo (count(get_type_lines($del_id)) === 0) ?  "PASS the deleted entry's lines are also deleted\n" : "FAIL\n";
 echo (delete_transaction_type($del_id) === 0) ? "PASS deleting the same entry again returns 0 rows\n" : "FAIL\n";
+
+// AD-72 to AD-73: get_type_by_id
+$credit_id = get_reviewed_type('credit-sale-with-vat')['transaction_type_id'];
+$found = get_type_by_id($credit_id);
+echo ($found['slug'] === 'credit-sale-with-vat') ? "PASS get_type_by_id finds the entry\n" : "FAIL\n";
+echo (get_type_by_id(999999) === null) ? "PASS an id that does not exist returns null\n" : "FAIL\n";
