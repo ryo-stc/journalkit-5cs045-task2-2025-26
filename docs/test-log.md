@@ -186,8 +186,13 @@
 | AD-79 | 16 Update | Open create.php after the template was made reusable for editing | Heading is still "Add a transaction type", tab title is the same, and button says Submit | PASS | 2026-11-21 |
 | AD-80 | 16 Update | Submit with the slug `ABC` | The red slug message shows and the typed values are kept | PASS | 2026-11-21 |
 | AD-81 | 16 Update | Inspect the form tag in DevTools | The action is `create.php` | PASS | 2026-11-21 |
+| AD-82 | 16 Update | Open `edit.php?id=` plus the credit sale's id | Heading "Edit a transaction type". Every field is filled in (VAT ticked, and Status Reviewed). The 3 lines show their accounts. The button says "Save changes" | PASS | 2026-11-21 |
+| AD-83 | 16 Update | Try to type in the Slug box on the edit page | The slug can't be changed (read-only) | PASS | 2026-11-21 |
+| AD-84 | 16 Update | Open `edit.php?id=999999` | The 404 page shows | PASS | 2026-11-21 |
+| AD-85 | 16 Update | Open `edit.php?id=abc`, and `edit.php` with no id | The 404 page shows both times | PASS | 2026-11-21 |
+| AD-86 | 16 Update | Log out and open the edit address | Redirected to the login page | PASS | 2026-11-21 |
 
 Note:
 - Prefixes: DB = database, TW = Twig layout, RP = read pages, AU = authentication, SC = security, AD = admin, SR = search.
-- Tests run by `tests/database_test.php`: DB-06, DB-08 to DB-20, RP-02 to RP-05, RP-10 to RP-15, AU-01 to AU-02, AD-01 to AD-02, AD-06 to AD-07, AD-34 to AD-35, AD-43 to AD-45, SR-04 to SR-06, AD-51 to AD-61, AD-72 to AD-77, AD-79 to AD-81.
-- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-06 to RP-09, RP-16 to RP-22, AU-03 to AU-30 (AU-09 is superseded), SC-01 to SC-05, AD-03 to AD-05, AD-08 to AD-33, AD-36 to AD-42, AD-46 to AD-50, SR-01 to SR-03, SR-07 to SR-23, AD-62 to AD-67, AD-78) were run manually, in phpMyAdmin or in the browser.
+- Tests run by `tests/database_test.php`: DB-06, DB-08 to DB-20, RP-02 to RP-05, RP-10 to RP-15, AU-01 to AU-02, AD-01 to AD-02, AD-06 to AD-07, AD-34 to AD-35, AD-43 to AD-45, SR-04 to SR-06, AD-51 to AD-61, AD-72 to AD-78.
+- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-06 to RP-09, RP-16 to RP-22, AU-03 to AU-30 (AU-09 is superseded), SC-01 to SC-05, AD-03 to AD-05, AD-08 to AD-33, AD-36 to AD-42, AD-46 to AD-50, SR-01 to SR-03, SR-07 to SR-23, AD-62 to AD-67, AD-79 to AD-81) were run manually, in phpMyAdmin or in the browser.

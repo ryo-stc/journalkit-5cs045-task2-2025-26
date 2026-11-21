@@ -5,7 +5,7 @@
 {% endblock %}
 
 {% block content %}
-    <h2>Add a transaction type</h2>
+    <h2>{% if type_id %}Edit{% else %}Add{% endif %} a transaction type</h2>
 
     {% if errors %}
         <div class="alert alert-danger" role="alert">
