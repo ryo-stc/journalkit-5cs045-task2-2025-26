@@ -7,19 +7,26 @@
     <p><a href="{{ base_path }}/admin/create.php" class="btn btn-primary">Add a new entry</a></p>
 
     <table class="table">
-        <thread>
+        <thead>
             <tr>
                 <th>Title</th>
                 <th>Category</th>
                 <th>Status</th>
+                <th>Actions</th>
             </tr>
-        </thread>
+        </thead>
         <tbody>
             {% for type in types %}
                 <tr>
                     <td>{{ type.title }}</td>
                     <td>{{ type.category_name }}</td>
                     <td>{{ type.status }}</td>
+                    <td>
+                        <form method="post" action="{{ base_path }}/admin/delete.php">
+                            <input type="hidden" name="transaction_type_id" value="{{ type.transaction_type_id }}">
+                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                        </form>
+                    </td>
                 </tr>
             {% endfor %}
         </tbody>
