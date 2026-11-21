@@ -191,8 +191,14 @@
 | AD-84 | 16 Update | Open `edit.php?id=999999` | The 404 page shows | PASS | 2026-11-21 |
 | AD-85 | 16 Update | Open `edit.php?id=abc`, and `edit.php` with no id | The 404 page shows both times | PASS | 2026-11-21 |
 | AD-86 | 16 Update | Log out and open the edit address | Redirected to the login page | PASS | 2026-11-21 |
+| AD-87 | 16 Update | Edit the throwaway entry `Edit me`: change the title to `Edit me changed` and press Save changes | Lands on Manage entries and the new title shows | PASS | 2026-11-21 |
+| AD-88 | 16 Update | Edit it again and fill the empty third line row, and save | The public page `type.php?slug=edit-me` shows 3 lines | PASS | 2026-11-21 |
+| AD-89 | 16 Update | Edit it, enter only spaces as the title and save | "Title is required." is shown, the typed values are kept, and the title in Manage entries is unchanged | PASS | 2026-11-21 |
+| AD-90 | 16 Update | Edit it, remove `readonly` from the slug box in DevTools, type `hacked` and save | The slug in the entry is still `edit-me` (the server ignores the posted slug) | PASS | 2026-11-21 |
+| AD-91 | 16 Update | Edit it and change Status to Draft | The home page no longer shows it, and Manage entries shows it as draft | PASS | 2026-11-21 |
+| AD-92 | 16 Update | Delete the test entry with the Delete button | It is removed from Manage entries | PASS | 2026-11-21 |
 
 Note:
 - Prefixes: DB = database, TW = Twig layout, RP = read pages, AU = authentication, SC = security, AD = admin, SR = search.
 - Tests run by `tests/database_test.php`: DB-06, DB-08 to DB-20, RP-02 to RP-05, RP-10 to RP-15, AU-01 to AU-02, AD-01 to AD-02, AD-06 to AD-07, AD-34 to AD-35, AD-43 to AD-45, SR-04 to SR-06, AD-51 to AD-61, AD-72 to AD-78.
-- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-06 to RP-09, RP-16 to RP-22, AU-03 to AU-30 (AU-09 is superseded), SC-01 to SC-05, AD-03 to AD-05, AD-08 to AD-33, AD-36 to AD-42, AD-46 to AD-50, SR-01 to SR-03, SR-07 to SR-23, AD-62 to AD-67, AD-79 to AD-81) were run manually, in phpMyAdmin or in the browser.
+- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-06 to RP-09, RP-16 to RP-22, AU-03 to AU-30 (AU-09 is superseded), SC-01 to SC-05, AD-03 to AD-05, AD-08 to AD-33, AD-36 to AD-42, AD-46 to AD-50, SR-01 to SR-03, SR-07 to SR-23, AD-62 to AD-67, AD-79 to AD-92) were run manually, in phpMyAdmin or in the browser.
