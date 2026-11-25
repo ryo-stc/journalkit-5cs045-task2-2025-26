@@ -22,10 +22,13 @@
                     <td>{{ type.category_name }}</td>
                     <td>{{ type.status }}</td>
                     <td>
-                        <form method="post" class="delete-form" data-title="{{ type.title }}" action="{{ base_path }}/admin/delete.php">
-                            <input type="hidden" name="transaction_type_id" value="{{ type.transaction_type_id }}">
-                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
-                        </form>
+                        <div class="d-flex gap-2">
+                            <a href="{{ base_path }}/admin/edit.php?id={{ type.transaction_type_id }}" class="btn btn-sm btn-primary">Edit</a>
+                            <form method="post" class="delete-form" data-title="{{ type.title }}" action="{{ base_path }}/admin/delete.php">
+                                <input type="hidden" name="transaction_type_id" value="{{ type.transaction_type_id }}">
+                                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                            </form>
+                        </div>
                     </td>
                 </tr>
             {% endfor %}
