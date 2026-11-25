@@ -160,7 +160,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (count($errors) === 0) {
-        $type_id = update_transaction_type($type_id, [
+        update_transaction_type($type_id, [
             'title' => $title,
             'summary' => $summary,
             'applies_when' => $applies_when,
