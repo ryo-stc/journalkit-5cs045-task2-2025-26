@@ -201,8 +201,11 @@
 | AD-94 | 16 Update | Click Edit on `Credit sale with VAT (GST)` and go back without saving | The edit page opens with every field filled in, the heading says "Edit a transaction type" and the slug is read-only | PASS | 2026-11-25 |
 | AD-95 | 16 Update | Create a throwaway entry, click Edit on its row, change the title and press Save changes | Lands on Manage entries and the new title shows | PASS | 2026-11-25 |
 | AD-96 | 16 Update | Delete the throwaway entry with the Delete button | The pop-up asks first, and the entry is removed | PASS | 2026-11-25 |
+| SC-06 | 7 Security headers | Check the Content-Security-Policy response header of the home page after adding two rules, form-action 'self' and base-uri 'self', in bootstrap.php | It ends with `form-action 'self'; base-uri 'self'`, and the Console shows no unrecognised directive | PASS | 2026-11-25 |
+| SC-07 | 7 Security headers | With the new CSP rules, log in, use the live search, add an entry, edit it and delete it | Everything works and the Console shows no Content Security Policy errors | PASS | 2026-11-25 |
+| TW-08 | 2 Twig | Open the home page while logged out, and log in, and check the nav | Logged out: Home, Search, Login. Logged in: Home, Search, Manage entries, Logout. No Accounts link (the page is not built) | PASS | 2026-11-25 |
 
 Note:
 - Prefixes: DB = database, TW = Twig layout, RP = read pages, AU = authentication, SC = security, AD = admin, SR = search.
 - Tests run by `tests/database_test.php`: DB-06, DB-08 to DB-20, RP-02 to RP-05, RP-10 to RP-15, AU-01 to AU-02, AD-01 to AD-02, AD-06 to AD-07, AD-34 to AD-35, AD-43 to AD-45, SR-04 to SR-06, AD-51 to AD-61, AD-72 to AD-78.
-- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-06 to RP-09, RP-16 to RP-22, AU-03 to AU-30 (AU-09 is superseded), SC-01 to SC-05, AD-03 to AD-05, AD-08 to AD-33, AD-36 to AD-42, AD-46 to AD-50, SR-01 to SR-03, SR-07 to SR-23, AD-62 to AD-67, AD-79 to AD-96) were run manually, in phpMyAdmin or in the browser.
+- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-06 to RP-09, RP-16 to RP-22, AU-03 to AU-30 (AU-09 is superseded), SC-01 to SC-05, AD-03 to AD-05, AD-08 to AD-33, AD-36 to AD-42, AD-46 to AD-50, SR-01 to SR-03, SR-07 to SR-23, AD-62 to AD-67, AD-79 to AD-96, SC-06 to SC-07, TW-08) were run manually, in phpMyAdmin or in the browser.

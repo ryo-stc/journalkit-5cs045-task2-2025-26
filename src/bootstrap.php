@@ -16,7 +16,7 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
 // Hides PHP version
 header_remove('X-Powered-By');
 // Only allows content (scripts, styles, images) from this site
-header("Content-Security-Policy: default-src 'self'; frame-ancestors 'self'; img-src 'self' data:");
+header("Content-Security-Policy: default-src 'self'; frame-ancestors 'self'; img-src 'self' data:; form-action 'self'; base-uri 'self'");
 
 require __DIR__ . '/../vendor/autoload.php';
 $config = require __DIR__ . '/../config/config.php';
