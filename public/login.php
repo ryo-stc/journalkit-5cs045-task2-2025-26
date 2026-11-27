@@ -17,7 +17,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (isset($_POST['website']) && is_string($_POST['website'])) {
         $website = $_POST['website'];
     }
-    if ($website !== '') {
+    
+    $csrf = '';
+    if (isset($_POST['csrf_token']) && is_string($_POST['csrf_token'])) {
+        $csrf = $_POST['csrf_token'];
+    }
+
+    if (!csrf_valid($csrf)) {
+        $error = "Your form expired. Please try again.";
+    } elseif ($website !== '') {
         $error = "Invalid username or password.";
     } else {
         $captcha = '';
@@ -46,4 +54,4 @@ $a = random_int(1, 9);
 $b = random_int(1, 9);
 $_SESSION['captcha_answer'] = $a + $b;
 $captcha_question = $a . ' + ' . $b;
-render('login.html.twig', ['error' => $error, 'captcha_question' => $captcha_question]);
+render('login.html.twig', ['error' => $error, 'captcha_question' => $captcha_question, 'csrf_token' => csrf_token()]);
