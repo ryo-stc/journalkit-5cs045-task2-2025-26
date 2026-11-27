@@ -213,8 +213,9 @@
 | SC-14 | 17 CSRF token | Log in with the correct username, password and captcha | Login works | PASS | 2026-11-27 |
 | SC-15 | 17 CSRF token | Change the hidden token value to `abc` in the browser DevTools, and submit correct login details | Loggin was not successful and "Your form expired. Please try again." showed up | PASS | 2026-11-27 |
 | SC-16 | 17 CSRF token | Delete the hidden token input in the browser DevTools, and submit correct login details | Login was not successful and the same message showed up | PASS | 2026-11-27 |
+| SC-17 | 17 CSRF token | Change the csrf_token's value to `"><b>HACK</b>` in the browser DevTools, submit, and view the page source | The page shows the session's 64-character token, and the `"><b>HACK</b>` doesn't appear anywhere | PASS | 2026-11-27 |
 
 Note:
 - Prefixes: DB = database, TW = Twig layout, RP = read pages, AU = authentication, SC = security, AD = admin, SR = search.
 - Tests run by `tests/database_test.php`: DB-06, DB-08 to DB-20, RP-02 to RP-05, RP-10 to RP-15, AU-01 to AU-02, AD-01 to AD-02, AD-06 to AD-07, AD-34 to AD-35, AD-43 to AD-45, SR-04 to SR-06, AD-51 to AD-61, AD-72 to AD-78.
-- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-06 to RP-09, RP-16 to RP-22, AU-03 to AU-30 (AU-09 is superseded), SC-01 to SC-05, AD-03 to AD-05, AD-08 to AD-33, AD-36 to AD-42, AD-46 to AD-50, SR-01 to SR-03, SR-07 to SR-23, AD-62 to AD-67, AD-79 to AD-96, SC-06 to SC-07, TW-08, SC-08 to SC-16) were run manually, in phpMyAdmin or in the browser.
+- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-06 to RP-09, RP-16 to RP-22, AU-03 to AU-30 (AU-09 is superseded), SC-01 to SC-05, AD-03 to AD-05, AD-08 to AD-33, AD-36 to AD-42, AD-46 to AD-50, SR-01 to SR-03, SR-07 to SR-23, AD-62 to AD-67, AD-79 to AD-96, SC-06 to SC-07, TW-08, SC-08 to SC-17) were run manually, in phpMyAdmin or in the browser.
