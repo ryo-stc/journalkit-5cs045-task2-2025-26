@@ -222,6 +222,7 @@
 | AD-98 | 8 Create form | Create an entry with status draft and load it by id | last_reviewed is empty (null) | PASS | 2026-11-29 |
 | AD-99 | 16 Update | Update the draft entry to status reviewed | last_reviewed is today's date | PASS | 2026-11-29 |
 | AD-100 | 16 Update | Update that entry back to status draft | last_reviewed is empty (null) | PASS | 2026-11-29 |
+| AD-101 | 16 Update | Open the detail page of an entry saved as reviewed | "Last reviewed" shows the date it was saved, not "Not reviewed yet" | PASS | 2026-11-29 |
 
 Note:
 - Prefixes: DB = database, TW = Twig layout, RP = read pages, AU = authentication, SC = security, AD = admin, SR = search.
