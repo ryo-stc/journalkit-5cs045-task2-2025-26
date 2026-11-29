@@ -157,12 +157,13 @@ function slug_exists($slug) {
  */
 function create_transaction_type($type, $lines) {
     $connection = db_connect();
+    $last_reviewed = ($type['status'] === 'reviewed') ? date('Y-m-d') : null;
     mysqli_begin_transaction($connection);
 
     try {
-        db_run("INSERT INTO transaction_type (title, slug, summary, applies_when, does_not_apply_when, category_id, status, vat_applicable)
-                VALUES(?, ?, ?, ?, ?, ?, ?, ?)",
-                [$type['title'], $type['slug'], $type['summary'], $type['applies_when'] === '' ? null : $type['applies_when'], $type['does_not_apply_when'] === '' ? null : $type['does_not_apply_when'], $type['category_id'], $type['status'], $type['vat_applicable']]);
+        db_run("INSERT INTO transaction_type (title, slug, summary, applies_when, does_not_apply_when, category_id, status, vat_applicable, last_reviewed)
+                VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                [$type['title'], $type['slug'], $type['summary'], $type['applies_when'] === '' ? null : $type['applies_when'], $type['does_not_apply_when'] === '' ? null : $type['does_not_apply_when'], $type['category_id'], $type['status'], $type['vat_applicable'], $last_reviewed]);
         
         $type_id = mysqli_insert_id($connection);
 
@@ -258,13 +259,14 @@ function get_type_by_id($type_id) {
  */
 function update_transaction_type($type_id, $type, $lines) {
     $connection = db_connect();
+    $last_reviewed = ($type['status'] === 'reviewed') ? date('Y-m-d') : null;
     mysqli_begin_transaction($connection);
 
     try {
         db_run("UPDATE transaction_type
-                SET title = ?, summary = ?, applies_when = ?, does_not_apply_when = ?, category_id = ?, status = ?, vat_applicable = ?
+                SET title = ?, summary = ?, applies_when = ?, does_not_apply_when = ?, category_id = ?, status = ?, vat_applicable = ?, last_reviewed = ?
                 WHERE transaction_type_id = ?",
-                [$type['title'], $type['summary'], $type['applies_when'] === '' ? null : $type['applies_when'], $type['does_not_apply_when'] === '' ? null : $type['does_not_apply_when'], $type['category_id'], $type['status'], $type['vat_applicable'], $type_id]);
+                [$type['title'], $type['summary'], $type['applies_when'] === '' ? null : $type['applies_when'], $type['does_not_apply_when'] === '' ? null : $type['does_not_apply_when'], $type['category_id'], $type['status'], $type['vat_applicable'], $last_reviewed, $type_id]);
         db_run("DELETE FROM transaction_type_line WHERE transaction_type_id = ?", [$type_id]);
 
         $line_order = 1;

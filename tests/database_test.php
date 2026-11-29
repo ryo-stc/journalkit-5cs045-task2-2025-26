@@ -52,10 +52,10 @@ echo (count($result) === 24) ? "PASS db_run leaves 24 accounts\n" : "FAIL\n";
 
 // RP-02 to RP-05: get_reviewed_types
 $rows = get_reviewed_types();
-echo (count($rows) === 1) ? "PASS get_reviewed_types returns 1 row\n" : "FAIL\n";
-echo ($rows[0]['title'] === 'Credit sale with VAT (GST)') ? "PASS first row has the right title\n" : "FAIL\n";
-echo ($rows[0]['category_name'] === 'Sales and receivables') ? "PASS first row has the right category name\n" : "FAIL\n";
-echo ($rows[0]['slug'] === 'credit-sale-with-vat') ? "PASS first row has the right slug\n" : "FAIL\n";
+echo (count($rows) === 6) ? "PASS get_reviewed_types returns 6 rows\n" : "FAIL\n";
+echo ($rows[0]['title'] === 'Credit purchase with VAT (GST)') ? "PASS first row has the right title\n" : "FAIL\n";
+echo ($rows[0]['category_name'] === 'Purchases and payables') ? "PASS first row has the right category name\n" : "FAIL\n";
+echo ($rows[0]['slug'] === 'credit-purchase-with-vat') ? "PASS first row has the right slug\n" : "FAIL\n";
 
 // RP-10 to RP-15: get_reviewed_type and get_type_lines
 $row = get_reviewed_type('credit-sale-with-vat');
@@ -192,3 +192,25 @@ db_run("DELETE FROM transaction_type WHERE slug = ?", ['zz-test-update']);
 // AD-78: get_type_lines also returns the account id
 $credit_lines = get_type_lines($credit_id);
 echo (isset($credit_lines[0]['account_id'])) ? "PASS the first line has an account_id\n" : "FAIL\n";
+
+// AD-97 to AD-100: last_reviewed is set when the status is reviewed
+$type['slug'] = 'zz-test-date';
+$date_id = create_transaction_type($type, $test_lines);
+echo (get_type_by_id($date_id)['last_reviewed'] === date('Y-m-d')) ? "PASS a reviewed entry gets today's date\n" : "FAIL\n";
+
+$draft_type = $type;
+$draft_type['slug'] = 'zz-test-date-draft';
+$draft_type['status'] = 'draft';
+$draft_id = create_transaction_type($draft_type, $test_lines);
+echo (get_type_by_id($draft_id)['last_reviewed'] === null) ? "PASS a draft entry has no date\n" : "FAIL\n";
+
+$draft_type['status'] = 'reviewed';
+update_transaction_type($draft_id, $draft_type, $test_lines);
+echo (get_type_by_id($draft_id)['last_reviewed'] === date('Y-m-d')) ? "PASS updating to reviewed sets today's date\n" : "FAIL\n";
+
+$draft_type['status'] = 'draft';
+update_transaction_type($draft_id, $draft_type, $test_lines);
+echo (get_type_by_id($draft_id)['last_reviewed'] === null) ? "PASS updating back to draft clears the date\n" : "FAIL\n";
+
+// Clean up the test data
+db_run("DELETE FROM transaction_type WHERE slug LIKE 'zz-test%'");

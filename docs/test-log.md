@@ -30,10 +30,10 @@
 | TW-06 | 2 Twig | Open the home page and click the nav links | Four links are shown. Only home works. Other pages are not built yet | PASS | 2026-11-09 |
 | TW-07 | 2 Twig | Load bootstrap.min.css and style.css, and then reload offline | Both return 200. Page looks the same offline | PASS | 2026-11-09 |
 | RP-01 | 3 Read pages | Sample data: one reviewed entry with 3 lines and one draft entry | SELECT with joins shows 3 lines for the reviewed entry and 1 row for the draft | PASS | 2026-11-10 |
-| RP-02 | 3 Read pages | get_reviewed_types(): count the rows | Exactly 1 row (the draft entry is excluded) | PASS | 2026-11-11 |
-| RP-03 | 3 Read pages | get_reviewed_types(): title of the first row | `Credit sale with VAT (GST)` | PASS | 2026-11-11 |
-| RP-04 | 3 Read pages | get_reviewed_types():  category name of the first row | `Sales and receivables` (from the joined category table) | PASS | 2026-11-11 |
-| RP-05 | 3 Read pages | get_reviewed_types(): slug of the first row | `credit-sale-with-vat` | PASS | 2026-11-11 |
+| RP-02 | 3 Read pages | get_reviewed_types(): count the rows | Exactly 6 rows (the draft entries are excluded) | PASS | 2026-11-29 |
+| RP-03 | 3 Read pages | get_reviewed_types(): title of the first row | `Credit purchase with VAT (GST)` | PASS | 2026-11-29 |
+| RP-04 | 3 Read pages | get_reviewed_types():  category name of the first row | `Purchases and payables` (from the joined category table) | PASS | 2026-11-29 |
+| RP-05 | 3 Read pages | get_reviewed_types(): slug of the first row | `credit-purchase-with-vat` | PASS | 2026-11-29 |
 | RP-06 | 3 Read pages | Open the list page | Table with 1 row (reviewed entry): title, category, VAT (GST), summary. Draft is not shown | PASS | 2026-11-12 |
 | RP-07 | 3 Read pages | Check the title link address | Points to type.php?slug=credit-sale-with-vat | PASS | 2026-11-12 |
 | RP-08 | 3 Read pages | Set the only reviewed entry to draft, and reload | Message "No transaction types yet.". No table is displayed | PASS | 2026-11-12 |
@@ -176,6 +176,10 @@
 | AD-65 | 15 Delete | While logged in, open `http://localhost/admin/delete.php` in the address bar | Back on the list, nothing is deleted (a GET request is ignored) | PASS | 2026-11-21 |
 | AD-66 | 15 Delete | Log out and open `http://localhost/admin/delete.php` | Redirected to the login page | PASS | 2026-11-21 |
 | AD-67 | 8 Create form | Open create.php and check the Title, Slug and Summary labels | Each displays "(required)" | PASS | 2026-11-21 |
+| AD-68 | 15 Delete | Open Manage entries and check the Console | No red errors, and no Content Security Policy errors | PASS | 2026-11-21 |
+| AD-69 | 15 Delete | Click Delete on a throwaway entry | A pop-up asks whether you are sure and names the entry | PASS | 2026-11-21 |
+| AD-70 | 15 Delete | Click Cancel in the pop-up | Nothing is deleted, and the list stays as it was | PASS | 2026-11-21 |
+| AD-71 | 15 Delete | Click Delete again, and then OK | Back on the list, and the entry is gone | PASS | 2026-11-21 |
 | AD-72 | 16 Update | get_type_by_id() with the id of the credit sale entry | Returns the row, and its slug is credit-sale-with-vat | PASS | 2026-11-21 |
 | AD-73 | 16 Update | get_type_by_id(999999) | Returns null | PASS | 2026-11-21 |
 | AD-74 | 16 Update | update_transaction_type() on a throwaway entry with a new title and a third line | The title is updated | PASS | 2026-11-21 |
@@ -211,11 +215,15 @@
 | SC-12 | 7 Security headers | Open a page that does not exist and look at the bottom of Apache's "Not Found" page | No server version line is shown | PASS | 2026-11-27 |
 | SC-13 | 17 CSRF token | Open the login page and view the page source | A hidden `csrf_token` input is in the form, with a 64-character value | PASS | 2026-11-27 |
 | SC-14 | 17 CSRF token | Log in with the correct username, password and captcha | Login works | PASS | 2026-11-27 |
-| SC-15 | 17 CSRF token | Change the hidden token value to `abc` in the browser DevTools, and submit correct login details | Loggin was not successful and "Your form expired. Please try again." showed up | PASS | 2026-11-27 |
+| SC-15 | 17 CSRF token | Change the hidden token value to `abc` in the browser DevTools, and submit correct login details | Login was not successful and "Your form expired. Please try again." showed up | PASS | 2026-11-27 |
 | SC-16 | 17 CSRF token | Delete the hidden token input in the browser DevTools, and submit correct login details | Login was not successful and the same message showed up | PASS | 2026-11-27 |
 | SC-17 | 17 CSRF token | Change the csrf_token's value to `"><b>HACK</b>` in the browser DevTools, submit, and view the page source | The page shows the session's 64-character token, and the `"><b>HACK</b>` doesn't appear anywhere | PASS | 2026-11-27 |
+| AD-97 | 8 Create form | Create an entry with status reviewed and load it by id | last_reviewed is today's date | PASS | 2026-11-29 |
+| AD-98 | 8 Create form | Create an entry with status draft and load it by id | last_reviewed is empty (null) | PASS | 2026-11-29 |
+| AD-99 | 16 Update | Update the draft entry to status reviewed | last_reviewed is today's date | PASS | 2026-11-29 |
+| AD-100 | 16 Update | Update that entry back to status draft | last_reviewed is empty (null) | PASS | 2026-11-29 |
 
 Note:
 - Prefixes: DB = database, TW = Twig layout, RP = read pages, AU = authentication, SC = security, AD = admin, SR = search.
-- Tests run by `tests/database_test.php`: DB-06, DB-08 to DB-20, RP-02 to RP-05, RP-10 to RP-15, AU-01 to AU-02, AD-01 to AD-02, AD-06 to AD-07, AD-34 to AD-35, AD-43 to AD-45, SR-04 to SR-06, AD-51 to AD-61, AD-72 to AD-78.
-- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-06 to RP-09, RP-16 to RP-22, AU-03 to AU-30 (AU-09 is superseded), SC-01 to SC-05, AD-03 to AD-05, AD-08 to AD-33, AD-36 to AD-42, AD-46 to AD-50, SR-01 to SR-03, SR-07 to SR-23, AD-62 to AD-67, AD-79 to AD-96, SC-06 to SC-07, TW-08, SC-08 to SC-17) were run manually, in phpMyAdmin or in the browser.
+- Tests run by `tests/database_test.php`: DB-06, DB-08 to DB-20, RP-02 to RP-05, RP-10 to RP-15, AU-01 to AU-02, AD-01 to AD-02, AD-06 to AD-07, AD-34 to AD-35, AD-43 to AD-45, SR-04 to SR-06, AD-51 to AD-52, AD-58 to AD-61, AD-72 to AD-78, AD-97 to AD-100.
+- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-06 to RP-09, RP-16 to RP-22, AU-03 to AU-30 (AU-09 is superseded), SC-01 to SC-05, AD-03 to AD-05, AD-08 to AD-33, AD-36 to AD-42, AD-46 to AD-50, SR-01 to SR-03, SR-07 to SR-23, AD-53 to AD-57, AD-62 to AD-71, AD-79 to AD-96, SC-06 to SC-07, TW-08, SC-08 to SC-17) were run manually, in phpMyAdmin or in the browser.
