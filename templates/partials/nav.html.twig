@@ -1,12 +1,12 @@
-<nav class="navbar navbar-expand navbar-light bg-light px-3 mb-3">
-    <ul class="navbar-nav">
-        <li class="nav-item"><a class="nav-link" href="{{ base_path }}/index.php">Home</a></li>
-        <li class="nav-item"><a class="nav-link" href="{{ base_path }}/search.php">Search</a></li>
+<nav class="navbar navbar-expand site-nav p-0 mb-3">
+    <ul class="navbar-nav w-100">
+        <li class="nav-item flex-fill text-center"><a class="nav-link" href="{{ base_path }}/index.php">Home</a></li>
+        <li class="nav-item flex-fill text-center"><a class="nav-link" href="{{ base_path }}/search.php">Search</a></li>
         {% if logged_in %}
-            <li class="nav-item"><a class="nav-link" href="{{ base_path }}/admin/index.php">Manage entries</a></li>
-            <li class="nav-item"><a class="nav-link" href="{{ base_path }}/logout.php">Logout</a></li>
+            <li class="nav-item flex-fill text-center"><a class="nav-link" href="{{ base_path }}/admin/index.php">Manage entries</a></li>
+            <li class="nav-item flex-fill text-center"><a class="nav-link" href="{{ base_path }}/logout.php">Logout</a></li>
         {% else %}
-            <li class="nav-item"><a class="nav-link" href="{{ base_path }}/login.php">Login</a></li>
+            <li class="nav-item flex-fill text-center"><a class="nav-link" href="{{ base_path }}/login.php">Login</a></li>
         {% endif %}
     </ul>
 </nav>

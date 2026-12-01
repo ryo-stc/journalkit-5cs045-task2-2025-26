@@ -2,3 +2,22 @@
     position: absolute;
     left: -10000px;
 }
+
+.site-nav {
+    background-color: #1f4e79;
+}
+
+.site-nav .nav-link {
+    color: white;
+    font-weight: bold;
+    padding: 1rem 0.5rem;
+}
+
+.site-nav .nav-item + .nav-item {
+    border-left: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.site-nav .nav-link:hover {
+    color: white;
+    background-color: #2e6da4;
+}
