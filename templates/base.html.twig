@@ -8,18 +8,20 @@
     <title>{% block title %}JournalKit{% endblock %}</title>
 </head>
 <body>
-    <header>
-        <h1>{% block header %}JournalKit{% endblock %}</h1>
-        {% include 'partials/nav.html.twig' %}
-    </header>
+    <div class="container">
+        <header>
+            <h1>{% block header %}JournalKit{% endblock %}</h1>
+            {% include 'partials/nav.html.twig' %}
+        </header>
     
-    {% block flash %}{% endblock %}
-    <main>
-        {% block content %}{% endblock %}
-    </main>
+        {% block flash %}{% endblock %}
+        <main>
+            {% block content %}{% endblock %}
+        </main>
 
-    <footer>
-        <p>&copy; 2026 JournalKit. All rights reserved.</p>
-    </footer>
+        <footer>
+            <p>&copy; 2026 JournalKit. All rights reserved.</p>
+        </footer>
+    </div>
 </body>
 </html>
