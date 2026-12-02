@@ -8,6 +8,19 @@ function require_login() {
     }
 }
 
+function is_admin() {
+    return isset($_SESSION['role']) && $_SESSION['role'] === 'admin';
+}
+
+function require_admin() {
+    require_login();
+    if (!is_admin()) {
+        http_response_code(403);
+        print "Access denied. You do not have permission to access this page.";
+        exit;
+    }
+}
+
 function csrf_token() {
     if (!isset($_SESSION['csrf_token'])) {
         $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
