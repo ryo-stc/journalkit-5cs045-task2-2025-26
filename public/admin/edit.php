@@ -18,11 +18,17 @@ if ($type === null) {
     render_404();
     exit;
 }
+// Editors can only edit drafts.
+if (!is_admin() && $type['status'] !== 'draft') {
+    http_response_code(403);
+    print "Access denied. You do not have permission to access this page.";
+    exit;
+}
 
 $categories = get_categories();
 $accounts = get_accounts();
 $errors = [];
-// The coloumns of the row have the same names as the form fields.
+// The columns of the row have the same names as the form fields.
 $old = $type;
 // Start with 4 blank journal entry rows, and then fill them with the saved lines.
 $old_lines = array_fill(0, 4, ['account' => '', 'side' => 'debit', 'amount' => '', 'condition' => '']);
@@ -63,6 +69,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $status = '';
     if (isset($_POST['status']) && is_string($_POST['status'])) {
         $status = $_POST['status'];
+    }
+    // Editors can only save drafts.
+    if (!is_admin()) {
+        $status = 'draft';
     }
 
     $vat_applicable = isset($_POST['vat_applicable']) ? 1 : 0;
