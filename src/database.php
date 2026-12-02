@@ -116,7 +116,7 @@ function get_type_lines($type_id) {
  * @return array|null
  */
 function get_user_by_username($username) {
-    $sql = "SELECT user_id, username, password_hash FROM user WHERE username = ?";
+    $sql = "SELECT user_id, username, password_hash, role FROM user WHERE username = ?";
     return db_one($sql, [$username]);
 }
 
