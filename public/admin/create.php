@@ -45,6 +45,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (isset($_POST['status']) && is_string($_POST['status'])) {
         $status = $_POST['status'];
     }
+    // Editors can only create drafts.
+    if (!is_admin()) {
+        $status = 'draft';
+    }
 
     $vat_applicable = isset($_POST['vat_applicable']) ? 1 : 0;
 
