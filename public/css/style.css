@@ -21,3 +21,15 @@
     color: white;
     background-color: #2e6da4;
 }
+
+.role-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: white;
+    color: #1f4e79;
+    font-weight: bold;
+}
