@@ -223,8 +223,18 @@
 | AD-99 | 16 Update | Update the draft entry to status reviewed | last_reviewed is today's date | PASS | 2026-11-29 |
 | AD-100 | 16 Update | Update that entry back to status draft | last_reviewed is empty (null) | PASS | 2026-11-29 |
 | AD-101 | 16 Update | Open the detail page of an entry saved as reviewed | "Last reviewed" shows the date it was saved, not "Not reviewed yet" | PASS | 2026-11-29 |
+| SC-18 | 18 User roles | Log in as admin and read the session role using a temporary test page (tmp_session.php, deleted afterwards) | Prints `admin` | PASS | 2026-12-02 |
+| SC-19 | 18 User roles | Log in as editor and read the session role using a temporary test page (tmp_session.php, deleted afterwards) | Prints `editor` | PASS | 2026-12-02 |
+| SC-20 | 18 User roles | Logged out, and open a page protected by `require_admin()` using a temporary test page (tmp_admin.php, deleted afterwards) | Redirected to the login page | PASS | 2026-12-02 |
+| SC-21 | 18 User roles | Logged in as editor, and open a page protected by `require_admin()` using a temporary test page (tmp_admin.php, deleted afterwards) | Access denied message, no page content | PASS | 2026-12-02 |
+| SC-22 | 18 User roles | Logged in as admin, and open a page protected by `require_admin()` using a temporary test page (tmp_admin.php, deleted afterwards) | Page works | PASS | 2026-12-02 |
+| SC-23 | 18 User roles | Editor creates an entry with the status dropdown set to Reviewed | Saved as draft, `last_reviewed` is NULL | PASS | 2026-12-02 |
+| SC-24 | 18 User roles | Visit the home page and search as a visitor after the editor created an entry | The editor's draft entry is not shown | PASS | 2026-12-02 |
+| SC-25 | 18 User roles | Admin creates an entry with the status Reviewed | Saved as reviewed, `last_reviewed` is today | PASS | 2026-12-02 |
+| SC-26 | 18 User roles | Editor clicks Delete on an entry and confirms | Access denied message, entry still in the list | PASS | 2026-12-02 |
+| SC-27 | 18 User roles | Admin clicks Delete on an entry and confirms | Entry removed from the list | PASS | 2026-12-02 |
 
 Note:
 - Prefixes: DB = database, TW = Twig layout, RP = read pages, AU = authentication, SC = security, AD = admin, SR = search.
 - Tests run by `tests/database_test.php`: DB-06, DB-08 to DB-20, RP-02 to RP-05, RP-10 to RP-15, AU-01 to AU-02, AD-01 to AD-02, AD-06 to AD-07, AD-34 to AD-35, AD-43 to AD-45, SR-04 to SR-06, AD-51 to AD-52, AD-58 to AD-61, AD-72 to AD-78, AD-97 to AD-100.
-- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-06 to RP-09, RP-16 to RP-22, AU-03 to AU-30 (AU-09 is superseded), SC-01 to SC-05, AD-03 to AD-05, AD-08 to AD-33, AD-36 to AD-42, AD-46 to AD-50, SR-01 to SR-03, SR-07 to SR-23, AD-53 to AD-57, AD-62 to AD-71, AD-79 to AD-96, SC-06 to SC-07, TW-08, SC-08 to SC-17) were run manually, in phpMyAdmin or in the browser.
+- All other rows (DB-01 to DB-05, DB-07, TW-01 to TW-07, RP-01, RP-06 to RP-09, RP-16 to RP-22, AU-03 to AU-30 (AU-09 is superseded), SC-01 to SC-05, AD-03 to AD-05, AD-08 to AD-33, AD-36 to AD-42, AD-46 to AD-50, SR-01 to SR-03, SR-07 to SR-23, AD-53 to AD-57, AD-62 to AD-71, AD-79 to AD-96, SC-06 to SC-07, TW-08, SC-08 to SC-27) were run manually, in phpMyAdmin or in the browser.
