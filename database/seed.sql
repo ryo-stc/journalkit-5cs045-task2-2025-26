@@ -46,8 +46,9 @@ INSERT INTO account (name, account_type_id, normal_balance, description) VALUES
   ('Depreciation Expense', 5, 'debit', 'Portion of a fixed asset cost charged to the period.'),
   ('Bank Charges', 5, 'debit', 'Fees charged by the bank.');
 
--- First admin user. Do not commit a real password.
--- Generate a hash on your machine, then paste it below in place of the placeholder:
+-- Admin and editor users. Do not commit a real password.
+-- Generate a hash on your machine, and paste it below in place of the placeholder:
 -- php -r "echo password_hash('your-password-here', PASSWORD_DEFAULT), PHP_EOL;"
-INSERT INTO `user` (username, password_hash) VALUES
-  ('admin', 'REPLACE_WITH_PASSWORD_HASH');
+INSERT INTO `user` (username, password_hash, role) VALUES
+  ('admin', 'REPLACE_WITH_PASSWORD_HASH', 'admin'),
+  ('editor', 'REPLACE_WITH_PASSWORD_HASH', 'editor');
