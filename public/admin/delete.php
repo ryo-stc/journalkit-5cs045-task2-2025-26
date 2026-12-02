@@ -1,6 +1,6 @@
 <?php
 require __DIR__ . '/../../src/bootstrap.php';
-require_login();
+require_admin();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST'
     && isset($_POST['transaction_type_id'])
