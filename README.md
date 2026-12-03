@@ -1,5 +1,7 @@
 # JournalKit
 
+Repository: [github.com/ryo-stc/journalkit-5cs045-task2-2025-26](https://github.com/ryo-stc/journalkit-5cs045-task2-2025-26)
+
 JournalKit is a small reference website for double-entry journal entries. Each entry (a "transaction type") explains one common business transaction, such as a credit sale with VAT (GST), and shows which accounts are debited and credited. Visitors can browse and search reviewed entries. Logged-in users manage the entries. An editor adds drafts, and an admin approves them.
 
 ## Requirements
@@ -14,7 +16,7 @@ JournalKit is a small reference website for double-entry journal entries. Each e
 
 1. Get the code: clone the repository or unzip the submitted zip file.
 2. In the project folder, run `composer install` in a terminal. This installs Twig into `vendor/`, which is not stored in Git.
-3. Copy `config/config.sample.php` to `config/config.php`, then fill in your own values:
+3. Copy `config/config.sample.php` to `config/config.php` (Windows: `copy config\config.sample.php config\config.php`; Linux or macOS: `cp config/config.sample.php config/config.php`) and fill in your own values:
    - `db_host`: the database server, usually `localhost`
    - `db_name`: the database name, `journalkit` (the name that `schema.sql` creates)
    - `db_user`: your MySQL user name
